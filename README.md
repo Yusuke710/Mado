@@ -1,61 +1,51 @@
-# 間 · Live Japanese subtitles
+# Mado · Live Japanese subtitles
 
-Watch a Japanese video in Chrome with English subtitles. The Japanese line updates as people speak. English streams in as soon as a phrase is confirmed, while transcription continues.
+Watch a Japanese show in Chrome when there's no English subtitle track. Mado listens to the selected tab, transcribes Japanese with ElevenLabs, and streams English through OpenRouter. Captions stay in the player when it goes fullscreen.
 
-This is the setup used for the M-1 manzai broadcast on TVer. It has two viewing modes, a small floating caption window and a fullscreen player that keeps the video and subtitles together.
+[![Mado interface preview showing bilingual captions, typography and position controls](docs/screenshots/mado-preview.jpg)](docs/screenshots/mado-preview.jpg)
 
-| M-1 manzai on TVer | Fullscreen captions during a break |
+*Local interface preview with sample dialogue. The Chrome popup closes when you return to the video.*
+
+## Install the Chrome beta
+
+1. Download and unzip [the repository](https://github.com/Yusuke710/realtime-audio-translate/archive/refs/heads/main.zip) or clone it. Keep the extracted folder where it is.
+2. In desktop Chrome 116 or later, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the [extension](extension) folder that contains `manifest.json`. If you received the standalone ZIP, select its unzipped folder directly.
+3. Pin the mint Mado icon. Open a video, click Mado and choose **Try on tab**. The 12-second preview uses sample dialogue and sends no audio.
+4. Choose **Set up subtitles**. In the separate settings tab, enter your [ElevenLabs](https://elevenlabs.io/app/developers/api-keys) and [OpenRouter](https://openrouter.ai/settings/keys) keys. Saving settings does not check credits or start a stream.
+5. Return to your playing video. Click **Mado → Start subtitles**. Use the video site's normal fullscreen button. Click **Stop subtitles** to finish. Closing the popup leaves captions running.
+
+The extension works without Node, a local server or a screen-sharing picker. The suggested toggle shortcut is **Option + Shift + S** on macOS or **Alt + Shift + S** elsewhere. Check `chrome://extensions/shortcuts` if it's already taken.
+
+## Adjust while watching
+
+- **Show Japanese** adds the original line above the English. The first partial transcript appears while the initial translation is pending. Subsequent lines stay paired with their translation during continuous dialogue.
+- **Low**, **Raised** and **Top** move captions out of the way of player controls, burnt-in subtitles or on-screen text. The three **A** buttons control size.
+- The toolbar badge shows **ON** during capture. Reopen the popup to see the latest speech and English timing. One tab can be captioned at a time.
+- To change models, stop captions, open **Settings → Speech & translation models**, edit the IDs, save and start again. Settings accept compatible ElevenLabs realtime speech models and OpenRouter chat models that support streaming.
+
+## Where it works
+
+| Player | What was verified |
 | --- | --- |
-| [![The comedy duo on stage in the original player capture](docs/screenshots/manzai.jpg)](docs/screenshots/manzai.jpg) | [![Japanese and English subtitles over the shared video](docs/screenshots/fullscreen-captions.jpg)](docs/screenshots/fullscreen-captions.jpg) |
+| Local test player in Chrome | Japanese speech, live responses from both providers, fullscreen transitions, stopping capture and silent input |
+| YouTube | In-tab sample captions in normal and native fullscreen playback. No YouTube audio went to a provider during this check. |
+| TVer | The [original Mac controller](docs/controller.md) worked with M-1. The standalone extension still needs a live TVer test. |
+| Netflix and other players | Untested. Some titles may supply silence or disallow capture. Embedded and native video players can also handle fullscreen differently. |
 
-The first screenshot captured the player alone. The second shows the overlay later in the same session. Click either image for the original.
+Mado uses the audio Chrome provides. It does not change regional access, VPN settings or playback protections. If the player is silent, start playback, check tab audio and try again. Mado stops after about 15 seconds without initial sound or 90 seconds of silence during a live session.
 
-## Run on a Mac
+## Privacy and costs
 
-Use desktop Chrome, Node.js 22.13 or later, and API keys for ElevenLabs and OpenRouter.
+The extension uses the active tab only after a user action. It captures tab audio, including ads and other sounds in that tab. It does not capture video or use the microphone. ElevenLabs receives audio. OpenRouter and the chosen provider receive confirmed Japanese text and, when needed, the preceding unfinished phrase. The extension saves no audio, dialogue or translation history.
 
-```sh
-git clone https://github.com/Yusuke710/realtime-audio-translate.git
-cd realtime-audio-translate
-npm ci
-cp -n .env.example .env
-```
+Both providers can charge. Keys are kept in extension session storage by default. Reloading the extension or restarting Chrome clears temporary keys. **Keep keys after Chrome closes** opts into local Chrome storage on that profile. Use **Remove keys** to clear both. Avoid persistent keys on a shared computer.
 
-Fill in `ELEVENLABS_API_KEY` and `OPENROUTER_API_KEY` in `.env`. Then double-click **Watch.command** to open Chrome, or run `npm start` and open [the local controller](http://127.0.0.1:18772/).
+Each session stops at four hours, 9,500 translation requests or an estimated $0.155 in OpenRouter usage. These are approximate local safeguards. Some providers omit cost information, and simultaneous requests can cross the estimate. ElevenLabs is billed separately. Check provider dashboards for actual totals.
 
-1. Play the source video in another Chrome tab.
-2. Click **字幕を開始** in the controller. Choose the video under **Chrome Tab**, enable **Share tab audio**, and share.
-3. When **● LIVE** appears, check that the meter moves and Japanese text changes with speech.
-4. Choose **Mac の画面に字幕を重ねる ↗** for a floating overlay. For fullscreen, choose **共有中の映像を別ウィンドウで全画面表示** and click **全画面で見る** or press **F** in the new viewer. Leave the source playing. It supplies the only audible copy.
-5. Click **停止** or stop sharing in Chrome when finished. Closing the viewer alone leaves transcription running. Use Control+C to exit the server.
+## Develop
 
-The [computer-use guide](docs/computer-use.md) covers setup, visual checks, and recovery when the overlay disappears.
-
-## Try another translator
-
-Set `TRANSLATION_MODEL` in `.env` to an OpenRouter model ID and restart the server. For example, to keep one translator throughout a session, use this setting.
-
-```dotenv
-TRANSLATION_MODEL=google/gemini-2.5-flash-lite
-```
-
-Leave it blank for the original adaptive selection between Gemini 3.1 Flash Lite and 2.5 Flash Lite. The selector uses first-token latency and errors. At an estimated $0.055 of translation usage it switches to 2.5 Flash Lite. An explicit model stays fixed. Audio segmentation still adapts independently.
-
-The [translation prompt](subtitles/translation-prompt.txt) is editable. Each request includes up to 80 characters of the previous Japanese line for context and up to 130 of the current line. The [streaming client](subtitles/english.mjs) limits replies to 72 tokens and times out after five seconds.
-
-For a useful comparison, play the same passage twice with the same prompt and change only the model. Listen for whether the English preserves who said what, the setup, and the timing of the retort. Check for invented dialogue during laughter. Latency alone cannot tell you whether a joke landed.
-
-## Measure and roll back
-
-- `npm test` runs offline tests with synthetic audio and simulated provider responses.
-- `npm run report` writes the latest session to `Live-report.md`. Save a copy before generating the next report. Add `-- --watch` to refresh every 30 seconds. The report includes per-model response times and five-minute medians. English display latency starts at the audio cut and ends at the viewer's animation-frame acknowledgement. It excludes time spent collecting the phrase.
-- During an adaptive session, run `npm run checkpoints -- --watch` in another terminal. This saves changes to the audio cut limit and translation model as local Git commits on `tuning-history`. It leaves your checkout alone. Run without `-- --watch` to process the latest session once. Fixed sessions are skipped.
-- Run `git log --oneline tuning-history ^main` and use `git restore --source=COMMIT -- subtitles/rollback.json` with the chosen commit. Clear `TRANSLATION_MODEL` to use the restored model. Start a new session. Move the ignored rollback file out of `subtitles/` to resume automatic tuning.
-
-## Data and cost
-
-The controller binds to 127.0.0.1 and accepts one control tab. The browser keeps video local. It sends 50 ms frames of mono 24 kHz PCM to the local server, which streams them to ElevenLabs Scribe V3 Live. Confirmed Japanese text and the preceding context go to OpenRouter and the selected provider. Keys stay on the server.
-
-The app saves timing, counters, model IDs and cost metadata in `subtitles/latency.jsonl`. It does not save audio, video, transcripts or translations. The two screenshots above were captured separately.
-
-Both services can incur charges. The server stops at four hours of cumulative session time, 9,500 translation requests, or roughly $0.155 in estimated translation usage per process, whichever comes first. These are local safeguards. In-flight requests and missing cost data can affect actual charges. ElevenLabs usage is billed separately. Restarting the server resets the counters unless you pass the last stop event's `elapsed`, `spent`, and `calls` as `PRIOR_MS`, `PRIOR_USD`, and `PRIOR_CALLS`.
+- `npm ci && npm test` runs offline tests for the extension and original controller.
+- `npm run preview` serves the sample scene and popup at [127.0.0.1:18774](http://127.0.0.1:18774/). It simulates the browser APIs and disables key entry. Use an unpacked install to test capture.
+- `npm run package:extension` creates a standalone ZIP from the committed extension files. Use **Reload** at `chrome://extensions` after changes.
+- [Implementation and acceptance checks](docs/extension.md) cover audio, streaming, and where to improve timing and translation.
+- [The original Mac controller](docs/controller.md) retains picture-in-picture, adaptive model selection, local timing reports, Git tuning checkpoints, and [the M-1 screenshot](docs/screenshots/manzai.jpg).
