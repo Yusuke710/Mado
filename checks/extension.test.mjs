@@ -108,7 +108,7 @@ test('50 ms frames, quiet boundary, context and out-of-order replies', async () 
   assert.equal(p.lines.length, 0)
   onText('ほんま？', true)
   onText('嘘や！', true)
-  assert.equal(p.jobs[1].prior, 'ほんま？')
+  assert.equal(p.jobs[1].prior, '')
   assert.equal(p.jobs[1].model, 'example/next')
   p.jobs[1].update('Just kidding!')
   p.jobs[0].update('Really?')
@@ -190,4 +190,19 @@ test('a Japanese reply never appears over the previous English question', async 
   p.tick(5500)
   onText('それなら', false)
   assert.deepEqual(p.lines.at(-1), ['それなら', ''])
+})
+
+test('an unfinished phrase carries context but a complete answer does not', async () => {
+  const p = setup()
+  p.push(1)
+  await Promise.resolve()
+  const { onText } = p.stt()
+  onText('新幹線の切符', true)
+  onText('はもう買いましたか？', true)
+  onText('いいえ、まだです。', true)
+  onText('明日、駅で買うつもりです。', true)
+  assert.deepEqual(
+    p.jobs.map((j) => j.prior),
+    ['', '新幹線の切符', '', ''],
+  )
 })

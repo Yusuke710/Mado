@@ -77,7 +77,8 @@ export function session({
     if (!final) return
     if (seq >= 9500) return fail('Translation session limit reached.')
     if (inflight < 4) request(++seq, clean, prior, cut)
-    prior = clean
+    // Avoid risking a translation of the previous speaker's complete turn.
+    prior = /[。！？!?][」』”"]?$/u.test(clean) ? '' : clean
   }
   async function connect() {
     starting = true
@@ -128,7 +129,7 @@ export function session({
     const commit =
       frames >= 56 ||
       (speaking &&
-        ((frames >= 32 && quiet >= 4) || (frames >= 45 && quiet >= 2)))
+        ((frames >= 24 && quiet >= 4) || (frames >= 45 && quiet >= 2)))
     send(pcm, commit)
     if (commit) {
       pending.push(clock())

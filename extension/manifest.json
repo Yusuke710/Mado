@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mado · Live subtitles",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minimum_chrome_version": "116",
   "description": "Live Japanese to English subtitles on the videos you watch. Supports fullscreen. Requires ElevenLabs and OpenRouter keys.",
   "permissions": [
