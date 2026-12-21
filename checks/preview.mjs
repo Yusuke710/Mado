@@ -30,7 +30,8 @@ const select=document.documentElement.querySelectorAll.bind(document.documentEle
 document.documentElement.querySelectorAll=selector=>selector==='video'?[{readyState:4,getBoundingClientRect:measure}]:select(selector)
 </script><script src="/overlay.js"></script>`
 const shim = `<script>
-const local={},session=location.search==='?ready'?{auth:{token:'preview-only',expires:Date.now()+3600000}}:{}
+const local={},session=['?ready','?live'].includes(location.search)?{auth:{token:'preview-only',expires:Date.now()+3600000}}:{}
+if(location.search==='?live')session.run={tabId:1,state:'live'}
 
 window.chrome={action:{getUserSettings:async()=>({isOnToolbar:true})},tabs:{query:async()=>[{id:1}]},storage:{local:{get:async d=>({...d,...local})},session:{get:async()=>session},onChanged:{addListener(){}}},runtime:{sendMessage:async m=>{
 if(m.type==='preview')parent.receive({type:'open',mode:'preview',rows:['え、登山は好きじゃないの？','You don’t like hiking?'],prefs:{size:'M',original:true,position:'low',...local}})
@@ -55,6 +56,8 @@ createServer((req, res) => {
     (types[extname(path)] || 'text/html') + '; charset=utf-8',
   )
   if (!path) return res.end(page)
+  if (path === 'live')
+    return res.end(`<!doctype html><title>Mado · Live preview</title><style>body{margin:0;background:#13151c}iframe{border:0}</style><iframe width="366" height="490" src="/popup.html?live"></iframe>`)
   if (path === 'guide')
     return res.end(`<!doctype html><title>Mado · Install preview</title>
     <style>body{background:#eef6f4;margin:0}main{display:flex;width:1614px;margin:0 auto;gap:32px;padding:32px 0}iframe{border:0;display:block;border-radius:18px}</style>

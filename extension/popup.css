@@ -275,3 +275,9 @@ p {
 #action:not(.login) #google {
   display: none;
 }
+
+footer a {
+  color: inherit;
+  text-underline-offset: 2px;
+  margin-left: 4px;
+}

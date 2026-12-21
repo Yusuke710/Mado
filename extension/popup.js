@@ -57,8 +57,8 @@ function render() {
       : run
         ? 'Only the selected tab is being captioned'
         : configured
-          ? 'Uses this tab’s audio for live translation'
-          : 'Try on tab without signing in · No audio captured'
+          ? 'Sends tab audio for live translation.'
+          : 'Try on tab uses no audio.'
   $('original').checked = prefs.original
   $('caption').firstElementChild.hidden = !prefs.original
   $('caption').style.fontSize = { S: 14, M: 17, L: 20 }[prefs.size] + 'px'
