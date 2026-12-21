@@ -11,7 +11,7 @@ Keep the Japanese line for practice, or just follow the story.
 
 [![Download Chrome beta](docs/media/download.svg)](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Chrome.zip)
 
-**[Try the subtitle preview](https://manimate.ai/mado)**　 ·　 **[40-second setup video](#get-started)**　 ·　 **[Watch 10 seconds ↗](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)**
+**[Try the subtitle preview](https://manimate.ai/mado)**　 ·　 **[40-second setup video](#get-started)**　 ·　 **[Watch the silent 10-second clip ↗](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)**
 
 [![Mado translating Evers’ hiking joke on M-1, from Japanese into English](docs/media/mado.gif)](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)
 
@@ -21,7 +21,7 @@ Keep the Japanese line for practice, or just follow the story.
 
 ## Get started
 
-**Private beta for desktop Chrome.** Live subtitles require an invited Google account. No API keys, model selection or local server. You can preview subtitles without signing in.
+**Private beta for desktop Chrome.** Anyone can download the ZIP. Live subtitles require an invited Google account. No API keys, model selection or local server. You can preview subtitles without signing in.
 
 [![40-second illustrated guide from downloading Mado to starting and stopping subtitles](docs/media/install.gif)](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Setup.mp4)
 
@@ -77,7 +77,7 @@ Sign-in lasts up to 12 hours. Each invited account gets up to eight starts and 6
 <details>
 <summary><strong>Why can a subtitle be wrong?</strong></summary>
 
-Fast exchanges can split a sentence before its verb or punchline. Translations can also miss a pun or a speaker change. The demo uses the original audio and Mado’s output, with timing adjusted for readability. Actual delay varies.
+Fast exchanges can split a sentence before its verb or punchline. Translations can also miss a pun or a speaker change. The silent demo shows Mado’s output with timing adjusted for readability. Actual delay varies.
 
 </details>
 

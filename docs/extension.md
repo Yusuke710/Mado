@@ -28,7 +28,7 @@ Both packages use the committed extension tree at HEAD. Commit changes before bu
 
 | Artifact | Purpose |
 | --- | --- |
-| `dist/Mado-Chrome.zip` | Private GitHub release. Includes a public manifest key to keep the unpacked extension ID stable across install locations. |
+| `dist/Mado-Chrome.zip` | Public GitHub download for the invite-only beta. Includes a public manifest key to keep the unpacked extension ID stable across install locations. |
 | `dist/Mado-Store.zip` | Developer Dashboard upload. Chrome Web Store assigns the extension ID. |
 | `npm run preview` | Local layout check with a simulated Chrome API. No Google login or audio processing. |
 
@@ -49,7 +49,7 @@ npx wrangler secret put OPENROUTER_API_KEY
 
 For an invited viewer, approve their Google account in the test audience if required. Their first sign-in displays a pseudonymous invite ID. Verify it privately with the viewer, then update the comma-separated BETA_MEMBERS secret with the complete approved list. An empty list denies everyone. Removing an ID stops further service requests but cannot recall an already-issued speech token.
 
-The initial deployment admits only the owner. Daily quotas in [wrangler.toml](../service/wrangler.toml) apply across devices. They limit speech starts and translation requests, not currency. Failed provider calls may count. Model IDs and the [translation prompt](../service/dialogue.txt) are server-managed. Deploy after editing them. A provider protocol change also needs adapter and privacy review. There is no payment flow. Before opening access, set provider-side spend controls, decide on entitlements and provide a working reviewer path.
+Live access requires an invitation. Daily quotas in [wrangler.toml](../service/wrangler.toml) apply across devices. They limit speech starts and translation requests, not currency. Failed provider calls may count. Model IDs and the [translation prompt](../service/dialogue.txt) are server-managed. Deploy after editing them. A provider protocol change also needs adapter and privacy review. There is no payment flow. Before opening access, set provider-side spend controls, decide on entitlements and provide a working reviewer path.
 
 ## Release checklist
 
@@ -64,4 +64,4 @@ A short synthesized Japanese conversation in desktop Chrome produced live captio
 
 ## Preview media
 
-The private preview uses a still from the [Evers M-1 performance](https://www.youtube.com/watch?v=zxuLb5cYTII&t=51s). Keep distribution private and clear the media rights or replace the still before publication. The first-run button opens [Japanese with Shun’s Kyoto vlog](https://www.youtube.com/watch?v=nSUC8EMAvm4) independently of the performance link.
+The preview uses a still from the [Evers M-1 performance](https://www.youtube.com/watch?v=zxuLb5cYTII&t=51s). Use cleared artwork for store distribution. The first-run button opens [Japanese with Shun’s Kyoto vlog](https://www.youtube.com/watch?v=nSUC8EMAvm4) independently of the performance link.
