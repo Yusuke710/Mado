@@ -29,6 +29,15 @@ Keep the Japanese line for practice, or just follow the story.
 
 Already installed? Skip straight to step 3. The **ON** badge means capture is active. Reopen Mado to **Stop subtitles**, or use **Alt + Shift + S** (Option + Shift + S on Mac) to toggle.
 
+<details>
+<summary><strong>See the welcome screen and toolbar</strong></summary>
+
+[![Mado’s first sign-in screen with the hiking joke in Japanese and English](docs/store/welcome.png)](docs/store/welcome.png)
+
+[![Mado’s subtitle size, position and language controls](docs/store/toolbar.png)](docs/store/toolbar.png)
+
+</details>
+
 ## From the first line to the punchline
 
 | When you want to… | Try this |

@@ -54,6 +54,8 @@ createServer((req, res) => {
     (types[extname(path)] || 'text/html') + '; charset=utf-8',
   )
   if (!path) return res.end(page)
+  if (path === 'store')
+    return res.end(readFileSync(new URL('./store.html', import.meta.url)))
   if (
     !/^(popup\.(js|css|html)|wave\.svg|settings\.mjs|icons\/48\.png|overlay\.js)$/.test(
       path,
@@ -65,10 +67,6 @@ createServer((req, res) => {
       ? get(path)
           .toString()
           .replace('<script type="module"', shim + '<script type="module"')
-          .replaceAll(
-            'placeholder="Paste key"',
-            'disabled placeholder="Disabled in preview"',
-          )
       : get(path),
   )
 }).listen(18774, '127.0.0.1', () =>

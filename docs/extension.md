@@ -32,7 +32,7 @@ Both packages use the committed extension tree at HEAD. Commit changes before bu
 | `dist/Mado-Store.zip` | Developer Dashboard upload. Chrome Web Store assigns the extension ID. |
 | `npm run preview` | Local layout check with a simulated Chrome API. No Google login or audio processing. |
 
-The [Google client ID and service URL](../extension/identity-config.mjs) are public identifiers. Register each channel's exact `https://<extension-id>.chromiumapp.org/google` redirect before testing. The release ZIP uses `ajcnjonmdcobebhjfppkknjfoeoangfj`. An unpacked source checkout can receive a different ID. Keep the local callback until the original development install is retired.
+The [Google client ID and service URL](../extension/identity-config.mjs) are public identifiers. Register each channel's exact `https://<extension-id>.chromiumapp.org/google` redirect before testing. The release ZIP uses `ajcnjonmdcobebhjfppkknjfoeoangfj`. The private store draft has ID `ncoobokjpeadibmlenncmnfcmedhbkhl`. An unpacked source checkout can receive a different ID. Keep the local callback until the original development install is retired.
 
 ## Hosting and access
 
