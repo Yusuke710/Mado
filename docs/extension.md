@@ -1,31 +1,63 @@
-# Extension implementation and acceptance checks
+# Mado for Chrome
 
-## What runs where
+For installation, use the [private beta download and guide](../README.md#get-started). This page covers development and release checks.
 
-| Component | Responsibility |
+## From sign-in to subtitles
+
+1. The [welcome page](../extension/welcome.html) opens on first install only. Google sign-in starts from there or the toolbar. [Chrome Identity](https://developer.chrome.com/docs/extensions/reference/api/identity) handles the redirect. Mado requests only the OpenID identity scope.
+2. The [gateway](../extension/gateway.mjs) checks the redirect and state, then sends a Google ID token and the random proof bound to its nonce. The [service](../service/access.mjs) verifies the signature, issuer, audience, expiry, token age and nonce using [Google’s verification guidance](https://developers.google.com/identity/sign-in/web/backend-auth). It hashes the Google subject with the app client ID and checks the resulting member ID against the beta list.
+3. Chrome keeps a short-lived bearer token in session storage. The server stores its hash. Sign-out stops capture, clears the local session and requests revocation. The SQLite-backed access service checks membership and quota on each paid request. No user table of names, emails or passwords is needed.
+4. Only **Start subtitles** or the shortcut initiates [tab capture](https://developer.chrome.com/docs/extensions/how-to/web-platform/screen-capture). An offscreen document keeps sound audible and processes 50 ms frames. The [speech adapter](../extension/providers.mjs) requests a [single-use token](https://elevenlabs.io/docs/api-reference/tokens/create) after sound starts. Audio goes straight to ElevenLabs.
+5. The [session](../extension/session.mjs) prefers pauses, cuts at 2.8 seconds at most, filters fillers and ignores late results. The Worker sends up to 130 characters of current dialogue and up to 80 of recent context to OpenRouter. Only generated text is streamed back. The [overlay](../extension/overlay.js) renders plain text and follows the player into fullscreen.
+6. Closing the tab, navigating away or choosing **Stop subtitles** ends capture. A silent tab times out after 15 seconds at startup or 90 seconds during playback. See [privacy](https://mado.manimate-ai.workers.dev/privacy) for data handling.
+
+## Build and check
+
+Use Node 22.13+ and the system zip utility. Run from the repository root.
+
+```sh
+npm ci
+npm ci --prefix service
+npm test
+npm run test:service
+npm run package:extension
+npm run package:extension -- --store
+```
+
+Both packages use the committed extension tree at HEAD. Commit changes before building.
+
+| Artifact | Purpose |
 | --- | --- |
-| [Toolbar](../extension/popup.js) and [settings](../extension/options.js) | Preview, style preferences, explicit start and stop, model IDs and optional key persistence |
-| [Service worker](../extension/worker.js) | Restrict storage access, inject on demand, serialize actions and tie a capture to one tab and session ID |
-| [Offscreen document](../extension/offscreen.js) | Consume a tab audio stream, route sound back to the speakers and process 50 ms frames of 24 kHz mono PCM |
-| [Speech adapter](../extension/providers.mjs) | Request an ElevenLabs single-use token and drive the realtime WebSocket |
-| [Session](../extension/session.mjs) | Hold a short startup buffer, prefer pauses, commit after at most 2.8 s, filter fillers and ignore late translations |
-| [Translation adapter](../extension/translate.mjs) and [prompt](../extension/dialogue.txt) | Stream English from OpenRouter with a five-second timeout and 72-token reply limit |
-| [Overlay](../extension/overlay.js) | Render plain text inside a closed shadow root. Follow the largest visible video or use the viewport when no video element is visible. Reposition on fullscreen and resize. |
+| `dist/Mado-Chrome.zip` | Private GitHub release. Includes a public manifest key to keep the unpacked extension ID stable across install locations. |
+| `dist/Mado-Store.zip` | Developer Dashboard upload. Chrome Web Store assigns the extension ID. |
+| `npm run preview` | Local layout check with a simulated Chrome API. No Google login or audio processing. |
 
-The default speech model is `scribe_v3_live` and the translator is `google/gemini-3.1-flash-lite`. The extension runs one translator per session. It has no dependency on the Node controller's automatic tuning. To use a different provider protocol, update the corresponding adapter, host permissions, content security policy, settings and disclosure together.
+The [Google client ID and service URL](../extension/identity-config.mjs) are public identifiers. Register each channel's exact `https://<extension-id>.chromiumapp.org/google` redirect before testing. The release ZIP uses `ajcnjonmdcobebhjfppkknjfoeoangfj`. An unpacked source checkout can receive a different ID. Keep the local callback until the original development install is retired.
 
-The implementation follows [Chrome's tab capture flow](https://developer.chrome.com/docs/extensions/how-to/web-platform/screen-capture) and [ElevenLabs' single-use token flow](https://elevenlabs.io/docs/api-reference/tokens/create).
+## Hosting and access
 
-## Checks for a release
+Use a Cloudflare account dedicated to the publisher. Check the account in Wrangler before deploying from `service/`. Install Wrangler 4 separately or run it with npx. A new deployment first needs the Worker and its Durable Object binding. Configure [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/) with Wrangler’s interactive prompt. Keep keys out of the repository, command arguments, screenshots and client packages.
 
-1. On an ordinary page, try the sample without credentials. Change size, position and Japanese visibility. Check that the overlay disappears and the video controls remain clickable.
-2. Start in a silent test tab. Confirm that capture stops without opening a paid speech session. Verify that the badge clears.
-3. With consent for provider usage, play a short Japanese clip. Listen for echoes and check the first line, a short interruption and a change of speaker. Enter and exit player fullscreen. Make sure the overlay follows the player.
-4. Stop from the popup. Check that the badge disappears, the original tab still has sound, and late results cannot repaint the overlay. Repeat with tab closure.
-5. For site compatibility, test an ordinary YouTube video, then an authorized TVer or Netflix title. Record overlay visibility and audio availability separately. Never infer live transcription from sample captions.
+```sh
+cd service
+npx wrangler whoami
+npx wrangler deploy --keep-vars
+npx wrangler secret put BETA_MEMBERS
+npx wrangler secret put ELEVENLABS_API_KEY
+npx wrangler secret put OPENROUTER_API_KEY
+```
 
-## Initial live check
+For an invited viewer, approve their Google account in the test audience if required. Their first sign-in displays a pseudonymous invite ID. Verify it privately with the viewer, then update the comma-separated BETA_MEMBERS secret with the complete approved list. An empty list denies everyone. Removing an ID stops further service requests but cannot recall an already-issued speech token.
 
-A 15-second synthesized Japanese conversation covered the weather, a Kyoto trip, and buying train tickets. A direct replay through the extension pipeline returned eight English segments. Median speech finalization was 258 ms after the cut. Median time to first English text was 501 ms after the translation request. These measurements exclude audio collection and browser paint. They are a small smoke test on one connection.
+The initial deployment admits only the owner. Daily quotas in [wrangler.toml](../service/wrangler.toml) apply across devices. They limit speech starts and translation requests, not currency. Failed provider calls may count. Model IDs and the [translation prompt](../service/dialogue.txt) are server-managed. Deploy after editing them. A provider protocol change also needs adapter and privacy review. There is no payment flow. Before opening access, set provider-side spend controls, decide on entitlements and provide a working reviewer path.
 
-The replay correctly translated the negative answer and the following plan to buy the ticket tomorrow. Live Chrome playback also showed a difficult case. A cut in the middle of a verb left the fragment いません。明日。 and yielded “Not here. Tomorrow.” Future model tests should check sentence boundaries, negation, speaker changes, and repeated context alongside speed. Use a repeatable clip you have permission to process. No broadcast data is bundled.
+## Release checklist
+
+- Confirm that the toolbar sample works without sign-in, audio or a network request. Test size, position and Japanese visibility. Check the overlay disappears after 12 seconds.
+- Verify the welcome tab appears only on install. Test Google sign-in, cancellation, denied access, approved access and sign-out. Confirm unsigned speech and translation requests return 401.
+- On an authorized short clip, check that audio remains audible, both languages appear in fullscreen and stopping clears the badge and overlay. Check protected players separately. A working sample says nothing about live audio availability.
+- Review the store build with its assigned redirect, original artwork and the hosted privacy notice. Do not use the private performance excerpt as public listing media. Switch the README download to the actual store URL only after installation is available.
+
+## Hosted beta test
+
+A short synthesized Japanese conversation in desktop Chrome produced live captions in fullscreen. One correctly translated line was “I’m going to Kyoto with friends.” The last measured segment took 258 ms from cut to speech finalization and 559 ms from translation request to first English text. These figures exclude audio collection and painting. They are a single observation. A recognition error turned a ticket question into “Did you buy the F ticket yet?” Check word boundaries and negation alongside latency when changing models.
