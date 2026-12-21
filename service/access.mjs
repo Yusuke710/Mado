@@ -92,6 +92,7 @@ export class Ledger {
       now,
     )
     if (!s || !allowed(env, s.member)) return 401
+    if (!env.ELEVENLABS_API_KEY || !env.OPENROUTER_API_KEY) return 503
     const day = Math.floor(now / 86400)
     this.sql.exec(
       'INSERT OR IGNORE INTO counts(member,day) VALUES (?,?)',
@@ -100,13 +101,16 @@ export class Ledger {
     )
     if (type === 'speech') {
       const n = Math.min(14400, Number(env.SESSION_SECONDS))
+      // Avoid issuing a paid speech token if translation cannot stay authorized.
+      if (s.expiry <= now + n + 15) return 401
       if (
         ![
           ...this.sql.exec(
-            'UPDATE counts SET starts=starts+1 WHERE member=? AND day=? AND starts<? RETURNING starts',
+            'UPDATE counts SET starts=starts+1 WHERE member=? AND day=? AND starts<? AND lines<? RETURNING starts',
             s.member,
             day,
             Number(env.DAILY_STARTS),
+            Number(env.DAILY_LINES),
           ),
         ].length
       )

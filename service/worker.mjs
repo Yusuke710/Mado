@@ -93,7 +93,6 @@ async function handle(req, env) {
     return err(400)
   const result = await access.charge(id, path.slice(1))
   if (result !== 200) return err(result)
-  if (!env.ELEVENLABS_API_KEY || !env.OPENROUTER_API_KEY) return err(503)
   if (path === '/speech') {
     const duration = Math.min(14400, Number(env.SESSION_SECONDS))
     const r = await fetch(

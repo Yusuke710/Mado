@@ -66,7 +66,7 @@ export function check(res) {
     {
       401: 'Sign in again to continue.',
       403: 'Restart subtitles to reconnect.',
-      429: 'You’ve reached today’s beta limit.',
+      429: 'Beta limit reached. Try again after 00:00 UTC.',
     }[res.status] || 'Mado is unavailable. Try again shortly.',
   )
   err.status = res.status

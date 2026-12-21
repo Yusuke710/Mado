@@ -40,6 +40,8 @@ test('access requires an invite and a session, blocks replays and shares limits 
   const member = '1'.repeat(32),
     env = {
       BETA_MEMBERS: member,
+      ELEVENLABS_API_KEY: 'test',
+      OPENROUTER_API_KEY: 'test',
       SESSION_SECONDS: '1800',
       DAILY_STARTS: 1,
       DAILY_LINES: 2,
@@ -66,5 +68,39 @@ test('access requires an invite and a session, blocks replays and shares limits 
   assert.equal(ledger.pending(), false)
   for (const name of ['sessions', 'counts', 'used'])
     assert.equal(db.prepare('select count(*) as n from ' + name).get().n, 0)
+  db.close()
+})
+
+test('do not spend a start when English is unavailable, exhausted or about to expire', () => {
+  const db = new DatabaseSync(':memory:')
+  const ledger = new Ledger({
+    exec: (sql, ...args) => db.prepare(sql).all(...args),
+  })
+  const member = 'b'.repeat(32)
+  const env = {
+    BETA_MEMBERS: member,
+    DAILY_STARTS: 5,
+    DAILY_LINES: 1,
+    SESSION_SECONDS: 1800,
+    ELEVENLABS_API_KEY: 'test',
+    OPENROUTER_API_KEY: 'test',
+  }
+  ledger.issue({ member, nonce: 'first', id: 'short', expiry: 103 }, 100)
+  ledger.issue({ member, nonce: 'second', id: 'long', expiry: 120000 }, 100)
+  assert.equal(ledger.charge('short', 'speech', env, 100), 401)
+  assert.equal(
+    ledger.charge('long', 'speech', { ...env, OPENROUTER_API_KEY: '' }, 101),
+    503,
+  )
+  assert.equal(ledger.charge('long', 'speech', env, 102), 200)
+  assert.equal(ledger.charge('long', 'translate', env, 104), 200)
+  assert.equal(ledger.charge('long', 'translate', env, 105), 429)
+  assert.equal(ledger.charge('long', 'speech', env, 106), 429)
+  assert.equal(
+    db.prepare('SELECT starts FROM counts WHERE member=? AND day=0').get(member)
+      .starts,
+    1,
+  )
+  assert.equal(ledger.charge('long', 'speech', env, 86401), 200)
   db.close()
 })
