@@ -32,7 +32,7 @@ Already installed? Skip straight to step 3. The **ON** badge means capture is ac
 <details>
 <summary><strong>See the welcome screen and toolbar</strong></summary>
 
-[![Mado’s sign-in screen with the toolbar icon highlighted](docs/store/welcome.png)](docs/store/welcome.png)
+[![Mado’s welcome screen showing where to find the toolbar icon](docs/store/welcome.png)](docs/store/welcome.png)
 
 [![Mado’s subtitle size, position and language controls](docs/store/toolbar.png)](docs/store/toolbar.png)
 
