@@ -11,7 +11,7 @@ Keep the Japanese line for practice, or just follow the story.
 
 [![Download Chrome beta](docs/media/download.svg)](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Chrome.zip)
 
-**[40-second setup video](#get-started)**　 ·　 **[Watch 10 seconds ↗](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)**
+**[Try the subtitle preview](https://manimate.ai/mado)**　 ·　 **[40-second setup video](#get-started)**　 ·　 **[Watch 10 seconds ↗](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)**
 
 [![Mado translating Evers’ hiking joke on M-1, from Japanese into English](docs/media/mado.gif)](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)
 
@@ -63,7 +63,7 @@ Use desktop Chrome 116 or later. We checked the overlay in YouTube’s player an
 <details>
 <summary><strong>What happens to the audio?</strong></summary>
 
-Only the selected tab’s audio goes to ElevenLabs, including ads. Mado passes short stretches of dialogue to OpenRouter and its translation provider. Your microphone and video stay out of the stream. Mado keeps no recordings or subtitle history. [Read the privacy notice](https://mado.manimate-ai.workers.dev/privacy).
+Only the selected tab’s audio goes to ElevenLabs, including ads. Mado passes short stretches of dialogue to OpenRouter and its translation provider. Your microphone and video stay out of the stream. Mado keeps no recordings or subtitle history. [Read the privacy notice](https://manimate.ai/mado/privacy).
 
 </details>
 
