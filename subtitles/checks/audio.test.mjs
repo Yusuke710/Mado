@@ -7,7 +7,7 @@ test('capture mixes stereo into contiguous 50 ms signed PCM frames', () => {
   let Capture
   const messages = []
   runInNewContext(
-    readFileSync(new URL('../audio.js', import.meta.url), 'utf8'),
+    readFileSync(new URL('../../extension/audio.js', import.meta.url), 'utf8'),
     {
       AudioWorkletProcessor: class {
         port = { postMessage: (m) => messages.push(m) }

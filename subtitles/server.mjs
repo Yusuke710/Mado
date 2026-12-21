@@ -8,7 +8,7 @@ import { WebSocket, WebSocketServer } from 'ws'
 export function createServer(startSession) {
   const assets = new Map([
     ['/', ['live.html', 'text/html']],
-    ['/audio.js', ['audio.js', 'text/javascript']],
+    ['/audio.js', ['../extension/audio.js', 'text/javascript']],
   ])
   const host = () => '127.0.0.1:' + server.address().port
   const server = httpServer((req, res) => {
