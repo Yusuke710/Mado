@@ -26,14 +26,10 @@ export function session({
   let seq = 0,
     latest = 0,
     prior = '',
-    ja = '',
-    en = '',
+    lastEnglishAt = -Infinity,
     inflight = 0,
     errors = 0,
     spent = 0
-  const display = () => {
-    if (!signal.aborted) line([ja, en])
-  }
   async function request(id, current, context, cut) {
     inflight++
     const t = clock()
@@ -48,8 +44,8 @@ export function session({
         update(out) {
           if (signal.aborted || id < latest) return
           latest = id
-          en = out
-          display()
+          lastEnglishAt = clock()
+          line([current, out])
         },
       })
       if (signal.aborted) return
@@ -75,8 +71,9 @@ export function session({
     const cut = final ? (pending.shift() ?? clock()) : null
     const clean = caption(raw, final)
     if (!clean) return
-    ja = clean
-    display()
+    // Let the previous pair stay readable during the next utterance.
+    // At startup and after a pause, show partial Japanese immediately.
+    if (clock() - lastEnglishAt > 4200) line([clean, ''])
     if (!final) return
     if (seq >= 9500) return fail('Translation session limit reached.')
     if (inflight < 4) request(++seq, clean, prior, cut)

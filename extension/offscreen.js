@@ -43,7 +43,7 @@ async function begin({ id, streamId, config }) {
     source.connect(ctx.destination)
     await ctx.resume()
     await ctx.audioWorklet.addModule('audio.js')
-    const prompt = (await (await fetch('translation-prompt.txt')).text()).trim()
+    const prompt = (await (await fetch('dialogue.txt')).text()).trim()
     if (signal.aborted) return
     const pipeline = session({
       config,

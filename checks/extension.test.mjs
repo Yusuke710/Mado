@@ -20,7 +20,7 @@ test('Manifest uses active tab access and all entry points are packaged', () => 
     m.background.service_worker,
     'offscreen.js',
     'offscreen.html',
-    'translation-prompt.txt',
+    'dialogue.txt',
     'popup.js',
     'overlay.js',
     'audio.js',
@@ -171,4 +171,23 @@ test('single-use token and selected model reach socket, provider key does not', 
   assert.equal(socket.sent.commit, true)
   a.abort()
   assert.equal(socket.closed, true)
+})
+
+test('a Japanese reply never appears over the previous English question', async () => {
+  const p = setup()
+  p.push(1)
+  await Promise.resolve()
+  const { onText } = p.stt()
+  onText('もう買', false)
+  assert.deepEqual(p.lines.at(-1), ['もう買', ''])
+  onText('もう買った？', true)
+  p.jobs[0].update('Bought it yet?')
+  onText('いいえ、', false)
+  onText('いいえ、まだです。', true)
+  assert.deepEqual(p.lines.at(-1), ['もう買った？', 'Bought it yet?'])
+  p.jobs[1].update('No, not yet.')
+  assert.deepEqual(p.lines.at(-1), ['いいえ、まだです。', 'No, not yet.'])
+  p.tick(5500)
+  onText('それなら', false)
+  assert.deepEqual(p.lines.at(-1), ['それなら', ''])
 })
