@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" /><title>Mado · Settings</title>
+  <link rel="stylesheet" href="popup.css" />
+  <body class="options">
+    <header>
+      <img src="icons/48.png" width="30" alt="" /><strong>Mado</strong
+      ><span>Japanese → English</span>
+    </header>
+    <form id="setup">
+      <h1>Set up live subtitles</h1>
+      <p>
+        ElevenLabs transcribes Japanese audio. OpenRouter translates the text.
+        Both may charge for usage.
+      </p>
+      <label
+        >ElevenLabs API key
+        <a
+          href="https://elevenlabs.io/app/developers/api-keys"
+          target="_blank"
+          rel="noreferrer"
+          >Get key ↗</a
+        ><input
+          id="eleven"
+          type="password"
+          required
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Paste key"
+      /></label>
+      <label
+        >OpenRouter API key
+        <a
+          href="https://openrouter.ai/settings/keys"
+          target="_blank"
+          rel="noreferrer"
+          >Get key ↗</a
+        ><input
+          id="router"
+          type="password"
+          required
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Paste key"
+      /></label>
+      <details>
+        <summary>Speech &amp; translation models</summary>
+        <label
+          >ElevenLabs realtime model<input
+            id="speech"
+            required
+            spellcheck="false"
+            pattern="[a-zA-Z0-9_\-]+"
+        /></label>
+        <label
+          >OpenRouter model ID<input
+            id="translator"
+            required
+            spellcheck="false"
+            placeholder="provider/model"
+        /></label>
+      </details>
+      <label class="remember"
+        ><input id="remember" type="checkbox" />Keep keys after Chrome
+        closes</label
+      >
+      <p id="privacy">
+        By default keys last for this browser session. If enabled, Chrome stores
+        them locally until removed. Only the corresponding provider receives
+        each key. Audio and subtitles aren’t saved.
+      </p>
+      <p role="status" id="result" hidden></p>
+      <button class="primary" id="save">Save settings</button>
+      <div class="links">
+        <button type="button" id="back">Close tab</button
+        ><button type="button" id="forget">Remove keys</button>
+      </div>
+    </form>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

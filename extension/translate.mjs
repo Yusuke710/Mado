@@ -1,4 +1,12 @@
-export async function translate({current, prior, signal, update, model, key, prompt}) {
+export async function translate({
+  current,
+  prior,
+  signal,
+  update,
+  model,
+  key,
+  prompt,
+}) {
   const t = Date.now()
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',

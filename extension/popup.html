@@ -1,34 +1,68 @@
 <!doctype html>
 <html lang="en">
-<meta charset="UTF-8">
-<title>Mado · Live subtitles</title>
-<link rel="stylesheet" href="popup.css">
-<header><img src="icons/48.png" width="29" alt=""><strong>Mado</strong><span id="status">Ready</span>
-<button id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h8m5 0h3M4 17h3m5 0h8"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg></button></header>
-<main id="home">
-<section class="scene" aria-label="Caption preview">
-<button id="preview">Try on tab ↗</button>
-<div id="caption"><span lang="ja">もう少し、ここにいよう。</span>Let’s stay a little longer.</div>
-</section>
-<div class="languages"><span>Japanese</span><svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9h15m-5-5 5 5-5 5"/></svg>English<label>Show Japanese <input id="original" type="checkbox" checked></label></div>
-<div class="row">Text size<div id="size" class="choice"><button data-value="S" aria-label="Small">A</button><button data-value="M" aria-label="Medium">A</button><button data-value="L" aria-label="Large">A</button></div></div>
-<div class="row">Position<div id="position" class="choice"><button data-value="low">Low</button><button data-value="high">Raised</button><button data-value="top">Top</button></div></div>
-<p id="notice" role="status" hidden></p>
-<button class="primary" id="action">Start subtitles</button>
-<footer id="foot">Only this tab · No recording</footer>
-</main>
-<form id="setup" hidden>
-<h1>Connect your accounts</h1>
-<p>ElevenLabs transcribes Japanese audio. OpenRouter translates the text. Both may charge for usage.</p>
-<label>ElevenLabs API key <a href="https://elevenlabs.io/app/developers/api-keys" target="_blank" rel="noreferrer">Get key ↗</a><input id="eleven" type="password" required autocomplete="off" spellcheck="false" placeholder="Paste key"></label>
-<label>OpenRouter API key <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noreferrer">Get key ↗</a><input id="router" type="password" required autocomplete="off" spellcheck="false" placeholder="Paste key"></label>
-<details><summary>Speech &amp; translation models</summary>
-<label>ElevenLabs realtime model<input id="speech" required spellcheck="false" pattern="[a-zA-Z0-9_\-]+"></label>
-<label>OpenRouter model ID<input id="translator" required spellcheck="false" placeholder="provider/model"></label>
-</details>
-<p id="privacy">Keys stay in this Chrome profile until removed. They’re sent only to their respective providers.</p>
-<button class="primary" id="save">Save settings</button>
-<div class="links"><button type="button" id="back">← Back</button><button type="button" id="forget">Remove keys</button></div>
-</form>
-<script type="module" src="popup.js"></script>
+  <meta charset="UTF-8" />
+  <title>Mado · Live subtitles</title>
+  <link rel="stylesheet" href="popup.css" />
+  <header>
+    <img src="icons/48.png" width="29" alt="" /><strong>Mado</strong
+    ><span id="status">Ready</span>
+    <button id="settings" aria-label="Settings" title="Settings">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      >
+        <path d="M4 7h8m5 0h3M4 17h3m5 0h8" />
+        <circle cx="14.5" cy="7" r="2.5" />
+        <circle cx="9.5" cy="17" r="2.5" />
+      </svg>
+    </button>
+  </header>
+  <main id="home">
+    <section class="scene" aria-label="Caption preview">
+      <button id="preview">Try on tab ↗</button>
+      <div id="caption">
+        <span lang="ja">もう少し、ここにいよう。</span>Let’s stay a little
+        longer.
+      </div>
+    </section>
+    <div class="languages">
+      <span>Japanese</span
+      ><svg
+        width="19"
+        height="18"
+        viewBox="0 0 20 18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+      >
+        <path d="M2 9h15m-5-5 5 5-5 5" /></svg
+      >English<label
+        >Show Japanese <input id="original" type="checkbox" checked
+      /></label>
+    </div>
+    <div class="row">
+      Text size
+      <div id="size" class="choice">
+        <button data-value="S" aria-label="Small">A</button
+        ><button data-value="M" aria-label="Medium">A</button
+        ><button data-value="L" aria-label="Large">A</button>
+      </div>
+    </div>
+    <div class="row">
+      Position
+      <div id="position" class="choice">
+        <button data-value="low">Low</button
+        ><button data-value="high">Raised</button
+        ><button data-value="top">Top</button>
+      </div>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <button class="primary" id="action">Start subtitles</button>
+    <footer id="foot">Only this tab · No recording</footer>
+  </main>
+
+  <script type="module" src="popup.js"></script>
 </html>
