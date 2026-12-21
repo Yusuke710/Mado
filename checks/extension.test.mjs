@@ -10,8 +10,7 @@ test('Manifest uses active tab access and all entry points are packaged', () => 
   const m = JSON.parse(readFileSync(new URL('manifest.json', dir)))
   assert.equal(m.manifest_version, 3)
   assert.deepEqual(m.host_permissions, [
-    'https://api.elevenlabs.io/*',
-    'https://openrouter.ai/*',
+    'https://mado.manimate-ai.workers.dev/*',
   ])
   assert.equal(m.content_scripts, undefined)
   for (const f of [
@@ -20,7 +19,7 @@ test('Manifest uses active tab access and all entry points are packaged', () => 
     m.background.service_worker,
     'offscreen.js',
     'offscreen.html',
-    'dialogue.txt',
+    'gateway.mjs',
     'popup.js',
     'overlay.js',
     'audio.js',
@@ -46,7 +45,7 @@ function setup() {
   let stt,
     now = 0
   const pipe = session({
-    config: { speech: 'future', translator: 'example/next' },
+    config: { token: 'test-session' },
     signal: a.signal,
     clock: () => now,
     stt: async (api) => {
@@ -102,14 +101,14 @@ test('50 ms frames, quiet boundary, context and out-of-order replies', async () 
   p.push(4, 0)
   assert.equal(p.frames.length, 32)
   assert.equal(p.frames.at(-1), true)
-  const { model, onText } = p.stt()
-  assert.equal(model, 'future')
+  const { sessionToken, onText } = p.stt()
+  assert.equal(sessionToken, 'test-session')
   onText('うん。', false)
   assert.equal(p.lines.length, 0)
   onText('ほんま？', true)
   onText('嘘や！', true)
-  assert.equal(p.jobs[1].prior, '')
-  assert.equal(p.jobs[1].model, 'example/next')
+  assert.equal(p.jobs[1].prior, 'ほんま？')
+  assert.equal(p.jobs[1].token, 'test-session')
   p.jobs[1].update('Just kidding!')
   p.jobs[0].update('Really?')
   assert.deepEqual(p.lines.at(-1), ['嘘や！', 'Just kidding!'])
@@ -131,9 +130,9 @@ test('single-use token and selected model reach socket, provider key does not', 
   const a = new AbortController()
   let socket
   t.mock.method(globalThis, 'fetch', async (url, { headers }) => {
-    assert.equal(headers['xi-api-key'], 'private')
-    assert.ok(url.endsWith('/realtime_scribe'))
-    return Response.json({ token: 'temporary' })
+    assert.equal(headers.Authorization, 'Bearer private')
+    assert.equal(url, 'https://mado.manimate-ai.workers.dev/speech')
+    return Response.json({ token: 'temporary', model: 'next', seconds: 300 })
   })
   class Socket {
     static OPEN = 1
@@ -156,8 +155,7 @@ test('single-use token and selected model reach socket, provider key does not', 
     globalThis.WebSocket = old
   })
   const send = await recognize({
-    key: 'private',
-    model: 'next',
+    sessionToken: 'private',
     signal: a.signal,
     onReady() {},
     onError: assert.fail,
@@ -192,7 +190,7 @@ test('a Japanese reply never appears over the previous English question', async 
   assert.deepEqual(p.lines.at(-1), ['それなら', ''])
 })
 
-test('an unfinished phrase carries context but a complete answer does not', async () => {
+test('a recent question disambiguates the reply, then context expires', async () => {
   const p = setup()
   p.push(1)
   await Promise.resolve()
@@ -200,9 +198,10 @@ test('an unfinished phrase carries context but a complete answer does not', asyn
   onText('新幹線の切符', true)
   onText('はもう買いましたか？', true)
   onText('いいえ、まだです。', true)
+  p.tick(8100)
   onText('明日、駅で買うつもりです。', true)
   assert.deepEqual(
     p.jobs.map((j) => j.prior),
-    ['', '新幹線の切符', '', ''],
+    ['', '新幹線の切符', 'はもう買いましたか？', ''],
   )
 })

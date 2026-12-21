@@ -1,0 +1,28 @@
+name = "mado"
+main = "worker.mjs"
+compatibility_date = "2025-12-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[vars]
+SPEECH_MODEL = "scribe_v3_live"
+TRANSLATION_MODEL = "google/gemini-3.1-flash-lite"
+SESSION_SECONDS = "1800"
+DAILY_STARTS = "8"
+DAILY_LINES = "6000"
+
+[[durable_objects.bindings]]
+name = "ACCESS"
+class_name = "Access"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Access"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.txt"]
+fallthrough = true

@@ -1,20 +1,18 @@
 {
   "manifest_version": 3,
   "name": "Mado · Live subtitles",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "minimum_chrome_version": "116",
-  "description": "Live Japanese to English subtitles on the videos you watch. Supports fullscreen. Requires ElevenLabs and OpenRouter keys.",
+  "description": "English subtitles for Japanese videos in your Chrome tab. Watch in fullscreen, with or without the original Japanese.",
   "permissions": [
     "activeTab",
     "scripting",
     "storage",
     "tabCapture",
-    "offscreen"
+    "offscreen",
+    "identity"
   ],
-  "host_permissions": [
-    "https://api.elevenlabs.io/*",
-    "https://openrouter.ai/*"
-  ],
+  "host_permissions": ["https://mado.manimate-ai.workers.dev/*"],
   "background": {
     "service_worker": "worker.js",
     "type": "module"
@@ -44,7 +42,6 @@
     }
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self' https://api.elevenlabs.io wss://api.elevenlabs.io https://openrouter.ai"
-  },
-  "options_page": "options.html"
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self' https://mado.manimate-ai.workers.dev wss://api.elevenlabs.io"
+  }
 }

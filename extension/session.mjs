@@ -1,12 +1,11 @@
 import { caption } from './captions.mjs'
-import { translate } from './translate.mjs'
+import { translate } from './gateway.mjs'
 import { recognize } from './providers.mjs'
 
 // One tab, one stream. No provider is contacted until the tab emits audio.
 export function session({
   config,
   signal,
-  prompt,
   line,
   status,
   fail,
@@ -29,7 +28,7 @@ export function session({
     lastEnglishAt = -Infinity,
     inflight = 0,
     errors = 0,
-    spent = 0
+    previousAt = -Infinity
   async function request(id, current, context, cut) {
     inflight++
     const t = clock()
@@ -38,9 +37,7 @@ export function session({
         current,
         prior: context,
         signal,
-        model: config.translator,
-        key: config.router,
-        prompt,
+        token: config.token,
         update(out) {
           if (signal.aborted || id < latest) return
           latest = id
@@ -50,18 +47,16 @@ export function session({
       })
       if (signal.aborted) return
       errors = 0
-      spent += r.cost ?? 0.00008
       if (r.first != null)
         status('live', {
           speechMs: Math.round(t - cut),
           englishMs: Math.round(r.first),
         })
-      if (spent >= 0.155) fail('Translation session limit reached.')
-    } catch {
+    } catch (e) {
+      if (!signal.aborted && [401, 403, 429].includes(e.status))
+        return fail(e.message)
       if (!signal.aborted && ++errors >= 3)
-        fail(
-          'Translation failed. Check your OpenRouter key, model and credits.',
-        )
+        fail('Translation stopped. Please try again.')
     } finally {
       inflight--
     }
@@ -76,17 +71,18 @@ export function session({
     if (clock() - lastEnglishAt > 4200) line([clean, ''])
     if (!final) return
     if (seq >= 9500) return fail('Translation session limit reached.')
-    if (inflight < 4) request(++seq, clean, prior, cut)
-    // Avoid risking a translation of the previous speaker's complete turn.
-    prior = /[。！？!?][」』”"]?$/u.test(clean) ? '' : clean
+    // Supply recent dialogue for lexical context, even after a question.
+    const previous = clock() - previousAt < 7000 ? prior : ''
+    if (inflight < 4) request(++seq, clean, previous, cut)
+    prior = clean
+    previousAt = clock()
   }
   async function connect() {
     starting = true
     status('connecting')
     try {
       send = await stt({
-        key: config.eleven,
-        model: config.speech,
+        sessionToken: config.token,
         signal,
         onText,
         onError: fail,
@@ -97,11 +93,7 @@ export function session({
       })
     } catch (e) {
       if (!signal.aborted)
-        fail(
-          e.message?.includes('ElevenLabs')
-            ? e.message
-            : 'Could not connect to ElevenLabs. Try again.',
-        )
+        fail(e.status ? e.message : 'Could not connect to speech. Try again.')
     }
   }
   // Match the original 24 kHz / 50 ms worklet. Keep a short lead-in during handshake.

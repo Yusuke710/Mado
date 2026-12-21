@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { translate } from '../extension/translate.mjs'
+import { translate } from './translate.mjs'
 const prompt = readFileSync(
   new URL('./translation-prompt.txt', import.meta.url),
   'utf8',

@@ -1,4 +1,4 @@
-import { loadConfig, preferences } from './settings.mjs'
+import { defaults, preferences } from './settings.mjs'
 const $ = (id) => document.getElementById(id)
 const send = async (type, data = {}) => {
   const res = await chrome.runtime.sendMessage({
@@ -11,21 +11,29 @@ const send = async (type, data = {}) => {
 }
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
 const tabId = tab?.id
-let config = await loadConfig()
+const config = await chrome.storage.local.get(defaults)
 let prefs = preferences(config)
 let run
-const configured = () => !!(config.eleven && config.router)
+let configured = false,
+  signingIn = false
 function note(text = '') {
   $('notice').hidden = !text
   $('notice').textContent = text
 }
 function render() {
   document.body.classList.toggle('live', !!run)
-  $('action').textContent = run
+  const showLogin = !run && !configured
+  $('logout').hidden = !configured || !!run
+  $('action').classList.toggle('login', showLogin)
+  $('action').disabled = signingIn
+  $('google').hidden = !showLogin
+  $('label').textContent = run
     ? 'Stop subtitles'
-    : configured()
-      ? 'Start subtitles'
-      : 'Set up subtitles'
+    : signingIn
+      ? 'Signing in…'
+      : configured
+        ? 'Start subtitles'
+        : 'Sign in with Google'
   $('status').textContent = run
     ? run.tabId === tabId
       ? {
@@ -35,9 +43,9 @@ function render() {
           live: 'Live',
         }[run.state]
       : 'Live in another tab'
-    : configured()
+    : configured
       ? 'Ready'
-      : 'Setup'
+      : 'Private beta'
   $('preview').hidden = !!run
   $('foot').textContent =
     run?.englishMs != null
@@ -48,9 +56,9 @@ function render() {
         ' ms'
       : run
         ? 'Only the selected tab is being captioned'
-        : configured()
+        : configured
           ? 'Tab audio → ElevenLabs · Text → OpenRouter'
-          : 'Try on tab for free · No keys or audio needed'
+          : 'Try on tab without signing in · No audio captured'
   $('original').checked = prefs.original
   $('caption').firstElementChild.hidden = !prefs.original
   $('caption').style.fontSize = { S: 14, M: 17, L: 20 }[prefs.size] + 'px'
@@ -63,9 +71,22 @@ function render() {
       b.setAttribute('aria-pressed', String(b.dataset.value === prefs[id]))
 }
 async function refresh() {
-  const state = await chrome.storage.session.get(['run', 'error'])
+  const state = await chrome.storage.session.get([
+    'run',
+    'error',
+    'auth',
+    'signingIn',
+  ])
   run = state.run
-  note(state.error)
+  configured = !!(state.auth?.token && state.auth.expires > Date.now())
+  signingIn = !!state.signingIn
+  note(
+    state.error ||
+      (state.auth?.invite
+        ? 'Private beta · Request access with this invite ID: ' +
+          state.auth.invite
+        : ''),
+  )
   render()
 }
 async function task(button, fn) {
@@ -81,7 +102,11 @@ async function task(button, fn) {
 }
 $('action').onclick = () =>
   task($('action'), async () => {
-    if (!run && !configured()) return chrome.runtime.openOptionsPage()
+    if (!run && !configured) {
+      const pending = send('login')
+      window.close()
+      return pending
+    }
     await send(run ? 'stop' : 'start')
     await refresh()
   })
@@ -90,7 +115,11 @@ $('preview').onclick = () =>
     await send('preview')
     window.close()
   })
-$('settings').onclick = () => chrome.runtime.openOptionsPage()
+$('logout').onclick = () =>
+  task($('logout'), async () => {
+    await send('logout')
+    await refresh()
+  })
 function change(key, value) {
   prefs[key] = value
   render()

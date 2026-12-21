@@ -1,13 +1,31 @@
-import { loadConfig, preferences, samples } from './settings.mjs'
+import { exchange, post } from './gateway.mjs'
+import { preferences, samples } from './settings.mjs'
 const local = chrome.storage.local,
   memory = chrome.storage.session
 const secured = local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' })
 const read = async () => (await memory.get('run')).run
 const settings = async () => {
   await secured
-  return loadConfig()
+  const { auth } = await memory.get('auth')
+  return {
+    ...preferences(await local.get(['original', 'size', 'position'])),
+    token: auth?.expires > Date.now() ? auth.token : undefined,
+  }
 }
-
+async function login() {
+  await memory.set({ signingIn: true, error: '' })
+  try {
+    const auth = await exchange()
+    await memory.set({ auth })
+    await badge(auth.token ? '✓' : '')
+  } catch (e) {
+    await memory.set({ error: e.message })
+    await badge('!')
+  } finally {
+    await memory.remove('signingIn')
+    if (chrome.action.openPopup) await chrome.action.openPopup().catch(() => {})
+  }
+}
 const hasAudio = async () =>
   (await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] }))
     .length > 0
@@ -39,8 +57,8 @@ async function end(error) {
 async function begin(tabId, preview) {
   if (await read()) throw Error('Stop the current session first.')
   const config = await settings()
-  if (!preview && (!config.eleven || !config.router))
-    throw Error('Add both API keys in Settings first.')
+  if (!preview && !config.token)
+    throw Error('Sign in with Google to start subtitles.')
   const [tab] = await chrome.tabs.query({
     active: true,
     lastFocusedWindow: true,
@@ -106,14 +124,22 @@ async function handle(m, sender) {
           tip: 'Mado · Listening for Japanese…',
         }).catch(() => end())
     }
-    if (m.type === 'error') await end(m.error)
+    if (m.type === 'error') {
+      if (m.error?.startsWith('Sign in again')) await memory.remove('auth')
+      await end(m.error)
+    }
     return
   }
-  const source = ['credentials', 'forget'].includes(m.type)
-    ? 'options.html'
-    : 'popup.html'
-  if (sender.url !== chrome.runtime.getURL(source))
+  if (sender.url !== chrome.runtime.getURL('popup.html'))
     throw Error('Invalid extension context.')
+  if (m.type === 'login' && !run) return login()
+  if (m.type === 'logout') {
+    await end()
+    const { auth } = await memory.get('auth')
+    await memory.remove('auth')
+    if (auth?.token) await post('signout', {}, auth.token).catch(() => {})
+    return
+  }
   if (m.type === 'start' || m.type === 'preview')
     await begin(m.tabId, m.type === 'preview')
   if (m.type === 'stop') await end()
@@ -121,24 +147,6 @@ async function handle(m, sender) {
     const prefs = preferences(m.prefs)
     await local.set(prefs)
     await tell(run?.tabId ?? m.tabId, { type: 'prefs', prefs }).catch(() => {})
-  }
-  if (m.type === 'credentials') {
-    if (run) throw Error('Stop subtitles before changing the models or keys.')
-    const { router, eleven, speech, translator } = m.config
-    if (m.remember) {
-      await local.set({ router, eleven, speech, translator, remember: true })
-      await memory.remove('temporary')
-    } else {
-      await local.remove(['eleven', 'router'])
-      await local.set({ speech, translator, remember: false })
-      await memory.set({ temporary: { router, eleven } })
-    }
-    await memory.remove('error')
-  }
-  if (m.type === 'forget') {
-    await end()
-    await memory.remove('temporary')
-    await local.remove(['eleven', 'router', 'remember'])
   }
 }
 chrome.runtime.onMessage.addListener((m, sender, reply) => {
@@ -173,6 +181,10 @@ chrome.commands.onCommand.addListener((cmd, tab) => {
   })
 })
 serial(async () => {
+  await secured
+  // Clear credentials left by pre-login builds when Chrome updates the extension.
+  await local.remove(['eleven', 'router', 'speech', 'translator', 'remember'])
+  await memory.remove(['temporary', 'signingIn'])
   if ((await read()) && !(await hasAudio()))
     await end('Audio stopped. Start again to resume.')
 })

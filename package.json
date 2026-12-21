@@ -12,7 +12,8 @@
     "report": "node report.mjs",
     "checkpoints": "node checkpoints.mjs",
     "preview": "node checks/preview.mjs",
-    "package:extension": "mkdir -p dist && git archive --format=zip --output=dist/mado-chrome.zip HEAD:extension"
+    "package:extension": "node scripts/package.mjs",
+    "test:service": "node --test service/*.test.mjs"
   },
   "dependencies": {
     "ws": "8.23.4"

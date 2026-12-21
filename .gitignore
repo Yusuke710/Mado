@@ -18,3 +18,4 @@ subtitles/rollback.json
 dist/
 
 !docs/media/mado.mp4
+.wrangler/

@@ -1,24 +1,25 @@
-// Scribe-compatible realtime speech models. Keep audio and token handling
-// outside the overlay. Only the single-use token goes into the socket URL.
+import { post, check } from './gateway.mjs'
 export async function recognize({
-  key,
-  model,
+  sessionToken,
   signal,
   onText,
   onReady,
   onError,
 }) {
-  const res = await fetch(
-    'https://api.elevenlabs.io/v1/single-use-token/realtime_scribe',
-    {
-      method: 'POST',
-      headers: { 'xi-api-key': key },
-      signal: AbortSignal.any([signal, AbortSignal.timeout(9000)]),
-    },
+  const res = await post(
+    'speech',
+    {},
+    sessionToken,
+    AbortSignal.any([signal, AbortSignal.timeout(10000)]),
   )
-  if (!res.ok) throw Error('Check your ElevenLabs key and speech credits.')
-  const { token } = await res.json()
-  if (!token) throw Error('Could not get a speech session. Check ElevenLabs.')
+  check(res)
+  const { token, model, seconds } = await res.json()
+  if (!token || !model) throw Error('Could not start speech.')
+  const cutoff = setTimeout(
+    () => onError('Session complete. Start subtitles again to keep watching.'),
+    seconds * 1000,
+  )
+  signal.addEventListener('abort', () => clearTimeout(cutoff), { once: true })
   signal.throwIfAborted()
   const query = new URLSearchParams({
     token,
@@ -61,7 +62,7 @@ export async function recognize({
     } else if (type === 'partial_transcript' || type === 'committed_transcript')
       onText(event.text || '', type === 'committed_transcript')
     else if (/error|exceeded|denied|time_limit|insufficient/.test(type))
-      onError('Check the ElevenLabs model, permissions and credits.')
+      onError('Speech is unavailable. Please restart subtitles.')
   }
   return (buffer, commit) => {
     if (socket.readyState !== WebSocket.OPEN) return

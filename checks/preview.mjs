@@ -31,10 +31,10 @@ document.documentElement.querySelectorAll=selector=>selector==='video'?[{readySt
 </script><script src="/overlay.js"></script>`
 const shim = `<script>
 const local={},session={}
-window.chrome={tabs:{query:async()=>[{id:1}]},storage:{local:{get:async d=>({...d,...local})},session:{get:async()=>session},onChanged:{addListener(){}}},runtime:{openOptionsPage:()=>window.open('/options.html','_blank'),sendMessage:async m=>{
+window.chrome={tabs:{query:async()=>[{id:1}]},storage:{local:{get:async d=>({...d,...local})},session:{get:async()=>session},onChanged:{addListener(){}}},runtime:{sendMessage:async m=>{
 if(m.type==='preview')parent.receive({type:'open',mode:'preview',rows:['もう少し、ここにいよう。','Let’s stay a little longer.'],prefs:{size:'M',original:true,position:'low',...local}})
 if(m.type==='prefs'){Object.assign(local,m.prefs);parent.receive(m)}
-if(m.type==='credentials'||m.type==='forget')return {error:'Preview only. Do not enter keys here.'}
+if(m.type==='login')return {error:'Preview only. Open the installed extension to sign in.'}
 return {ok:true}
 }}}
 if(location.pathname==='/popup.html')window.close=()=>{}
@@ -55,7 +55,7 @@ createServer((req, res) => {
   )
   if (!path) return res.end(page)
   if (
-    !/^((popup|options)\.(js|css|html)|scene\.svg|settings\.mjs|icons\/48\.png|overlay\.js)$/.test(
+    !/^(popup\.(js|css|html)|scene\.svg|settings\.mjs|icons\/48\.png|overlay\.js)$/.test(
       path,
     )
   )

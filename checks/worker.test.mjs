@@ -82,9 +82,8 @@ test('worker isolates settings, captures only on start, releases on stop, ignore
   await popup('preview')
   assert.equal(events.at(-1).mode, 'preview')
   assert.equal(active, false)
-  assert.match((await popup('start')).error, /keys/)
-  const config = { router: 'router-key', eleven: 'eleven-key' }
-  await message('options', 'credentials', { config, remember: true })
+  assert.match((await popup('start')).error, /Sign in/)
+  session.auth = { token: 'session-only', expires: Date.now() + 10000 }
   assert.equal((await popup('start')).ok, true)
   assert.equal(active, true)
   assert.equal(events.at(-1).streamId, 'stream')
@@ -102,7 +101,20 @@ test('worker isolates settings, captures only on start, releases on stop, ignore
   await listeners.remove(7)
   assert.equal(active, false)
   assert.ok(
-    !JSON.stringify(events.filter((m) => m.to === 'overlay')).includes('-key'),
+    !JSON.stringify(events.filter((m) => m.to === 'overlay')).includes(
+      'session-only',
+    ),
   )
   assert.ok(!JSON.stringify(session).includes('-key'))
+  let revoked
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    revoked = { url, init }
+    return Response.json({ ok: true })
+  })
+  await popup('logout')
+  assert.equal(session.auth, undefined)
+  assert.match(revoked.url, /\/signout$/)
+  assert.equal(revoked.init.headers.Authorization, 'Bearer session-only')
+  assert.match((await popup('start')).error, /Sign in/)
+
 })

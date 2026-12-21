@@ -68,15 +68,6 @@ strong {
   font-size: 22px;
   letter-spacing: -0.9px;
 }
-#settings {
-  padding: 5px;
-  margin-right: -3px;
-  color: #dddfe8;
-}
-#settings svg {
-  width: 21px;
-  height: 21px;
-}
 #status {
   margin-left: auto;
   display: flex;
@@ -259,100 +250,23 @@ p {
   color: #ffd5ad;
   margin: 10px 0 0;
 }
-h1 {
-  font-size: 19px;
-  letter-spacing: -0.4px;
-  margin: 0;
-}
-form label {
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px;
-  margin: 12px 0;
-  font-weight: 550;
-  font-size: 13px;
-}
-a,
-.links button {
-  color: var(--mint);
+
+#logout {
   font-size: 12px;
-  text-decoration: none;
-}
-form input {
-  width: 100%;
-  background: #20232c;
-  border: 1px solid #3c4050;
-  border-radius: 9px;
-  padding: 10px 11px;
-  font-weight: 400;
-}
-details {
-  border-block: 1px solid var(--line);
-  margin: 15px 0;
-}
-summary {
-  cursor: pointer;
-  font-size: 13px;
-  padding: 11px 0;
-}
-#privacy {
-  font-size: 12px;
-}
-.links {
-  justify-content: space-between;
-  margin-top: 7px;
-}
-#forget {
-  color: #ffb4ad;
-}
-body.options {
-  width: min(100%, 510px);
-  margin: clamp(20px, 7vh, 86px) auto;
-  padding: 28px 32px;
-  background: #1a1c25;
-  border-radius: 24px;
-  border: 1px solid var(--line);
-}
-.options header span {
-  margin-left: auto;
   color: var(--dim);
-  font-size: 13px;
+  padding: 5px 7px;
 }
-.options header {
-  margin-bottom: 22px;
+#action.login {
+  background: white;
+  color: #202124;
 }
-.options h1 {
-  font-size: 25px;
-  letter-spacing: -0.8px;
+#action.login:hover {
+  background: #eef2fa;
 }
-.options label {
-  margin: 18px 0;
-  gap: 8px;
+#action.login:before {
+  display: none;
 }
-.options details {
-  margin: 18px 0;
-}
-.options summary {
-  padding-block: 14px;
-}
-.options p {
-  line-height: 1.6;
-}
-.options input {
-  background: #11131b;
-  padding: 12px;
-}
-.options input[type='password'] {
-  letter-spacing: 0.05em;
-}
-.options .primary {
-  margin-top: 18px;
-}
-.options a:hover {
-  text-decoration: underline;
-}
-.options label.remember {
-  justify-content: flex-start;
-  cursor: pointer;
-  margin-bottom: 7px;
+#notice {
+  overflow-wrap: anywhere;
+  user-select: text;
 }
