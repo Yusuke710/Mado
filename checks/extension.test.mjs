@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict'
+import {test} from 'node:test'
+import {readFileSync,existsSync} from 'node:fs'
+import {session} from '../extension/session.mjs'
+import {defaults,preferences} from '../extension/settings.mjs'
+import {recognize} from '../extension/providers.mjs'
+
+test('Manifest uses active tab access and all entry points are packaged',()=>{
+ const dir=new URL('../extension/',import.meta.url)
+ const m=JSON.parse(readFileSync(new URL('manifest.json',dir)))
+ assert.equal(m.manifest_version,3)
+ assert.deepEqual(m.host_permissions,['https://api.elevenlabs.io/*','https://openrouter.ai/*'])
+ assert.equal(m.content_scripts,undefined)
+ for(const f of [m.action.default_popup,...Object.values(m.icons),m.background.service_worker,'offscreen.js','offscreen.html','translation-prompt.txt','popup.js','overlay.js','audio.js'])assert.ok(existsSync(new URL(f,dir)),f)
+ assert.deepEqual(preferences({...defaults,original:false,router:'private',eleven:'private'}),{size:'M',position:'low',original:false})
+})
+function setup(){
+ const a=new AbortController(),lines=[],frames=[],jobs=[],errors=[],states=[]
+ let stt,now=0
+ const pipe=session({config:{speech:'future',translator:'example/next'},signal:a.signal,clock:()=>now,
+ stt:async api=>{stt=api;api.onReady();return (pcm,commit)=>frames.push(commit)},
+ translateLine:args=>{const p=Promise.withResolvers();jobs.push({...args,...p});return p.promise},
+ line:line=>lines.push(line),fail:msg=>{errors.push(msg);a.abort()},status:(...args)=>states.push(args)})
+ const push=(n,level=.4)=>{for(let i=0;i<n;i++){now+=50;pipe.push({pcm:new ArrayBuffer(2400),level})}}
+ return {push,jobs,lines,frames,errors,states,stt:()=>stt,tick:ms=>{now=ms;pipe.tick()},stop:()=>a.abort()}
+}
+test('silent or protected tabs do not contact providers',()=>{
+ const p=setup();p.push(300,0);p.tick(15100)
+ assert.match(p.errors[0],/No tab audio/)
+ assert.equal(p.stt(),undefined)
+})
+test('50 ms frames, quiet boundary, context and out-of-order replies',async()=>{
+ const p=setup()
+ p.push(1);await Promise.resolve();p.push(27);p.push(4,0)
+ assert.equal(p.frames.length,32)
+ assert.equal(p.frames.at(-1),true)
+ const {model,onText}=p.stt()
+ assert.equal(model,'future')
+ onText('うん。',false);assert.equal(p.lines.length,0)
+ onText('ほんま？',true);onText('嘘や！',true)
+ assert.equal(p.jobs[1].prior,'ほんま？')
+ assert.equal(p.jobs[1].model,'example/next')
+ p.jobs[1].update('Just kidding!');p.jobs[0].update('Really?')
+ assert.deepEqual(p.lines.at(-1),['嘘や！','Just kidding!'])
+ p.jobs[1].resolve({first:280,cost:.00001});await Promise.resolve()
+ assert.equal(p.states.at(-1)[1].englishMs,280)
+ p.stop();p.jobs[1].update('late')
+ assert.equal(p.lines.at(-1)[1],'Just kidding!')
+})
+test('long pauses release capture',async()=>{
+ const p=setup();p.push(1);await Promise.resolve();p.tick(90200)
+ assert.match(p.errors[0],/silence/)
+})
+test('single-use token and selected model reach socket, provider key does not',async t=>{
+ const a=new AbortController()
+ let socket
+ t.mock.method(globalThis,'fetch',async(url,{headers})=>{
+ assert.equal(headers['xi-api-key'],'private')
+ assert.ok(url.endsWith('/realtime_scribe'))
+ return Response.json({token:'temporary'})
+ })
+ class Socket{
+ static OPEN=1
+ readyState=1
+ constructor(url){this.url=url;socket=this}
+ send(text){this.sent=JSON.parse(text)}
+ close(){this.closed=true}
+ }
+ const old=globalThis.WebSocket
+ globalThis.WebSocket=Socket
+ t.after(()=>{a.abort();globalThis.WebSocket=old})
+ const send=await recognize({key:'private',model:'next',signal:a.signal,onReady(){},onError:assert.fail})
+ assert.match(socket.url,/token=temporary/)
+ assert.match(socket.url,/model_id=next/)
+ assert.doesNotMatch(socket.url,/private/)
+ socket.onmessage({data:'{"message_type":"session_started"}'})
+ send(new ArrayBuffer(2400),true)
+ assert.equal(socket.sent.sample_rate,24000)
+ assert.equal(socket.sent.commit,true)
+ a.abort();assert.equal(socket.closed,true)
+})

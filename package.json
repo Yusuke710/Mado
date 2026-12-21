@@ -8,9 +8,10 @@
   },
   "scripts": {
     "start": "node subtitles/server.mjs",
-    "test": "node --test subtitles/checks/*.test.mjs",
+    "test": "node --test subtitles/checks/*.test.mjs checks/*.test.mjs",
     "report": "node report.mjs",
-    "checkpoints": "node checkpoints.mjs"
+    "checkpoints": "node checkpoints.mjs",
+    "preview": "node checks/preview.mjs"
   },
   "dependencies": {
     "ws": "8.23.4"
