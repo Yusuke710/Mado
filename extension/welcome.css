@@ -1,97 +1,280 @@
-body {
-  margin: auto;
-  width: min(100%, 580px);
-  padding: clamp(22px, 6vh, 78px) 20px 32px;
-}
-header {
-  margin-bottom: 22px;
-}
-.exchange {
-  padding: 0 5%;
-  background: #0b0d13;
-  border: 1px solid #292c35;
-  border-radius: 14px;
-}
-.exchange div {
-  display: grid;
-  grid-template-columns: 3.8rem auto;
-  padding: 21px 0;
-  font-size: clamp(16px, 3.7vw, 23px);
-  font-weight: 550;
-  letter-spacing: -0.025em;
-}
-.exchange div + div {
-  border-top: 1px solid #282a31;
-}
-.exchange time {
-  grid-row: span 2;
+:root {
+  color: #34322d;
   font:
-    12px/2 ui-monospace,
-    monospace;
-  color: #9297a6;
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  --accent: #2bb5a0;
 }
-.exchange span {
-  color: var(--mint);
-  font-weight: 500;
-  font-size: 0.72em;
-  margin-bottom: 5px;
+* {
+  box-sizing: border-box;
 }
-section {
-  padding: 0 4%;
-  text-align: center;
+body {
+  display: flex;
+  min-height: 100svh;
+  margin: 0;
+  flex-direction: column;
 }
-h1 {
-  font-size: clamp(28px, 5vw, 36px);
-  letter-spacing: -1.4px;
-  margin: 24px 0 6px;
-  line-height: 1.15;
+header,
+main,
+footer {
+  width: min(1140px, 88%);
+  margin: 0 auto;
 }
-p,
-li {
-  font-size: 16px;
-  line-height: 1.55;
-}
-#intro {
-  max-width: 400px;
-  margin: 10px auto 22px;
-}
-#hint {
-  font-size: 14px;
-  margin: 18px auto;
-  max-width: 340px;
-}
-.primary {
+header,
+.brand,
+.primary,
+.bar,
+main {
   display: flex;
   align-items: center;
-  justify-content: center;
+}
+header {
+  justify-content: space-between;
+  padding: 34px 0;
+}
+.brand {
+  gap: 10px;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -1.45px;
+  font-weight: 730;
+}
+a {
   text-decoration: none;
-  max-width: 350px;
-  margin: 20px auto 0;
+  color: inherit;
 }
-ol {
-  width: fit-content;
-  text-align: left;
-  margin: 20px auto;
-  padding-left: 24px;
+header a {
+  color: #5e5e5b;
+  font-size: 15px;
+  font-weight: 500;
 }
-li {
-  margin: 8px 0;
-  padding-left: 4px;
+header a:hover {
+  text-decoration: underline;
 }
-li::marker {
-  color: var(--mint);
-  font-weight: 600;
+main {
+  flex: 1;
+  gap: 6%;
+  justify-content: space-between;
+  padding: 30px 0 60px;
 }
-b {
-  color: #f3f6ff;
-  font-weight: 550;
+section {
+  width: 41%;
+}
+h1 {
+  font-size: clamp(44px, 4.6vw, 68px);
+  font-weight: 660;
+  line-height: 1.04;
+  letter-spacing: -0.046em;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  font-size: clamp(18px, 1.6vw, 21px);
+  color: #5e5e5b;
+  max-width: 410px;
+  margin: 24px 0 34px;
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+}
+#notice {
+  color: #9d3125;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.primary {
+  display: inline-flex;
+  justify-content: center;
+  gap: 12px;
+  font:
+    600 18px/1.35 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  border-radius: 100px;
+  min-height: 56px;
+  padding: 14px 25px;
+  background: var(--accent);
+  color: #08251f;
+  box-shadow: 0 0 0 5px #e0f6f1;
+  cursor: pointer;
+  border: 0;
+  transition: background 0.15s;
+}
+.primary:hover {
+  background: #56c8b5;
+}
+.login {
+  color: #34322d;
+  background: white;
+  border: 1px solid #d8d9e2;
+  box-shadow: 0 2px 4px #1515570d;
+  font-size: 17px;
+}
+.login:hover {
+  background: #f8f8f7;
+}
+button:disabled {
+  opacity: 0.68;
+  cursor: progress;
+}
+[hidden] {
+  display: none !important;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+}
+figure {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 53%;
+  margin: 0;
+  aspect-ratio: 1.2;
+  background: #dff5f1;
+  border-radius: 28px;
+  container-type: inline-size;
+}
+.ribbon {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.browser {
+  width: 83%;
+  border-radius: 2.5cqw;
+  overflow: hidden;
+  box-shadow:
+    0 4cqw 9cqw -3cqw #17483f40,
+    0 2px 8px #17483f14;
+  background: white;
+}
+.bar {
+  height: 8.7cqw;
+  gap: 1.1cqw;
+  padding: 0 3.2cqw;
+}
+i {
+  background: #d9dbe4;
+  width: 1.35cqw;
+  height: 1.35cqw;
+  border-radius: 50%;
+}
+.search {
+  height: 4cqw;
+  border-radius: 6cqw;
+  flex: 1;
+  margin: 0 2.4cqw;
+  background: #f2f3f7;
+}
+.target,
+.puzzle {
+  width: 4cqw;
+  height: 4cqw;
+  display: grid;
+  place-items: center;
+}
+.target img {
+  width: 100%;
+  height: 100%;
+}
+.puzzle {
+  margin-left: 2.4cqw;
+  padding: 0.24cqw;
+}
+.target,
+.pin .puzzle {
+  outline: 0.48cqw solid var(--accent);
+  outline-offset: 1cqw;
+  border-radius: 1cqw;
+}
+.pin .target {
+  visibility: hidden;
+  outline: 0;
+}
+.movie {
+  aspect-ratio: 1.94;
+  background:
+    linear-gradient(0deg, #0b091657, transparent 44%),
+    url(manzai.webp) 50% 48% / cover;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+}
+.subtitle {
+  margin-bottom: 6cqw;
+  color: white;
+  font-weight: 590;
+  font-size: 3.4cqw;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  background: #090817db;
+  padding: 0.6cqw 1.6cqw;
+  border-radius: 0.9cqw;
+}
+.controls {
+  position: absolute;
+  bottom: 3.5cqw;
+  left: 4%;
+  width: 92%;
+  height: 0.52cqw;
+  background: #ffffff70;
+  border-radius: 1cqw;
+}
+.controls span {
+  display: block;
+  width: 37%;
+  height: 100%;
+  background: white;
+  border-radius: 1cqw;
+}
+.pointer {
+  position: absolute;
+  top: 25%;
+  right: 16.6%;
+  width: 6.4%;
+  filter: drop-shadow(0 0.4cqw 0.45cqw #0004);
+}
+.pin .pointer {
+  right: 10.2%;
 }
 footer {
-  border-top: 1px solid var(--line);
-  line-height: 1.6;
-  padding: 16px 5% 0;
-  margin-top: 24px;
+  font-size: 13px;
+  color: #5e5e5b;
+  padding: 24px 0 30px;
 }
-footer a {
-  color: var(--mint);
+@media (max-width: 800px) {
+  main {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 42px;
+    padding: 24px 0 30px;
+  }
+  header,
+  main,
+  footer {
+    width: min(540px, 88%);
+  }
+  header {
+    padding: 24px 0;
+  }
+  figure,
+  section {
+    width: 100%;
+  }
+  h1 {
+    font-size: clamp(40px, 8vw, 55px);
+  }
+  p {
+    margin: 18px 0 24px;
+  }
 }

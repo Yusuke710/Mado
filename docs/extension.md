@@ -61,3 +61,7 @@ The initial deployment admits only the owner. Daily quotas in [wrangler.toml](..
 ## Hosted beta test
 
 A short synthesized Japanese conversation in desktop Chrome produced live captions in fullscreen. One correctly translated line was “I’m going to Kyoto with friends.” The last measured segment took 258 ms from cut to speech finalization and 559 ms from translation request to first English text. These figures exclude audio collection and painting. They are a single observation. A recognition error turned a ticket question into “Did you buy the F ticket yet?” Check word boundaries and negation alongside latency when changing models.
+
+## Preview media
+
+The private preview uses a still from the [Evers M-1 performance](https://www.youtube.com/watch?v=zxuLb5cYTII&t=51s). Keep distribution private and clear the media rights or replace the still before publication. The first-run button opens [Japanese with Shun’s Kyoto vlog](https://www.youtube.com/watch?v=nSUC8EMAvm4) independently of the performance link.

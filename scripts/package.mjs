@@ -34,7 +34,9 @@ const stage = mkdtempSync(resolve('dist/.package-'))
 try {
   for (const file of files) {
     if (
-      !/^(icons\/\d+\.png|[a-z0-9-]+\.(?:html|js|mjs|svg|css|json))$/.test(file)
+      !/^(icons\/\d+\.png|[a-z0-9-]+\.(?:html|js|mjs|svg|css|json|webp))$/.test(
+        file,
+      )
     )
       throw Error('Unexpected packaged file: ' + file)
     mkdirSync(join(stage, 'icons'), { recursive: true })

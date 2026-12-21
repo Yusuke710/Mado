@@ -25,14 +25,14 @@ Keep the Japanese line for practice, or just follow the story.
 
 1. **[Download Mado](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Chrome.zip)** and unzip it into a folder you’ll keep. Open `chrome://extensions` in Chrome, enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
 2. **Sign in with Google** on the welcome screen. Open Chrome’s puzzle-piece menu and pin **Mado**.
-3. **Play a Japanese video.** Click the mint Mado icon and choose **Start subtitles**. Try [the hiking joke from the demo](https://www.youtube.com/watch?v=zxuLb5cYTII&t=51s).
+3. **Play a Japanese video.** Click the mint Mado icon and choose **Start subtitles**. Try [Japanese with Shun’s Kyoto trip](https://www.youtube.com/watch?v=nSUC8EMAvm4).
 
 Already installed? Skip straight to step 3. The **ON** badge means capture is active. Reopen Mado to **Stop subtitles**, or use **Alt + Shift + S** (Option + Shift + S on Mac) to toggle.
 
 <details>
 <summary><strong>See the welcome screen and toolbar</strong></summary>
 
-[![Mado’s first sign-in screen with the hiking joke in Japanese and English](docs/store/welcome.png)](docs/store/welcome.png)
+[![Mado’s sign-in screen with the toolbar icon highlighted](docs/store/welcome.png)](docs/store/welcome.png)
 
 [![Mado’s subtitle size, position and language controls](docs/store/toolbar.png)](docs/store/toolbar.png)
 

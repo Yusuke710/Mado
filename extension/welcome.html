@@ -5,31 +5,24 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Welcome to Mado</title>
     <link rel="icon" href="icons/48.png" />
-    <link rel="stylesheet" href="popup.css" />
     <link rel="stylesheet" href="welcome.css" />
   </head>
   <body>
+    <header>
+      <div class="brand"><img src="icons/48.png" width="38" alt="" />Mado</div>
+      <a
+        href="https://mado.manimate-ai.workers.dev/privacy"
+        target="_blank"
+        rel="noreferrer"
+        >Privacy</a
+      >
+    </header>
     <main>
-      <header>
-        <img src="icons/48.png" alt="" width="32" /><strong>Mado</strong
-        ><span id="status">Private beta</span>
-      </header>
-      <div class="exchange" aria-label="Sample subtitles from the hiking joke">
-        <div>
-          <time>00:01</time
-          ><span lang="ja">え、登山は全く好きじゃないのに？</span>Wait, you
-          don’t even like hiking?
-        </div>
-        <div>
-          <time>00:03</time><span lang="ja">下山が好きなの。</span>I just like
-          the way down.
-        </div>
-      </div>
       <section>
-        <h1 id="title">Mado is installed.</h1>
+        <h1 id="title">Watch Japanese videos in English</h1>
         <p id="intro">
-          Sign in with your invited Google account to start translating Japanese
-          videos into English.
+          Get live subtitles right on the video. Sign in with your invited
+          Google account to start.
         </p>
         <p id="notice" role="status" hidden></p>
         <button class="primary login" id="action" disabled>
@@ -58,37 +51,82 @@
             /></svg
           ><span id="label">Sign in with Google</span>
         </button>
-        <div id="next" hidden>
-          <ol>
-            <li>Open a video with Japanese audio.</li>
-            <li>
-              Click <b>Extensions</b> in Chrome’s toolbar and pin <b>Mado</b>.
-            </li>
-            <li>Click the mint icon and choose <b>Start subtitles</b>.</li>
-          </ol>
-          <a
-            class="primary"
-            href="https://www.youtube.com/watch?v=zxuLb5cYTII&amp;t=51s"
-            rel="noreferrer"
-            >Watch the rest of the joke ↗</a
-          >
-        </div>
-        <p id="hint">
-          Want a preview first? Open a video, then choose
-          <b>Extensions → Mado → Try on tab</b>.
-        </p>
-      </section>
-      <footer>
-        When you start, ElevenLabs receives the video tab’s audio and OpenRouter
-        receives dialogue for translation. Your microphone stays off.
+
         <a
-          href="https://mado.manimate-ai.workers.dev/privacy"
-          target="_blank"
+          class="primary"
+          id="next"
+          href="https://www.youtube.com/watch?v=nSUC8EMAvm4"
           rel="noreferrer"
-          >Privacy</a
+          hidden
+          >Try it on YouTube
+          <svg
+            viewBox="0 0 20 20"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M5 15 15 5M5 5h10v10" /></svg
+        ></a>
+      </section>
+      <figure
+        aria-label="Example of the Mado icon in the Chrome toolbar and English subtitles on a Japanese video"
+      >
+        <svg
+          class="ribbon"
+          viewBox="0 0 600 500"
+          fill="none"
+          aria-hidden="true"
         >
-      </footer>
+          <path
+            d="M-85 271C40 179 8 24 159 29S206 126 310 130 481 3 635 75"
+            stroke="#b4eae1"
+            stroke-width="57"
+          />
+          <path
+            d="M-38 482Q177 383 226 519M458 538C422 390 562 381 675 387"
+            stroke="#92dece"
+            stroke-width="63"
+          />
+        </svg>
+        <div class="browser">
+          <div class="bar">
+            <i></i><i></i><i></i>
+            <div class="search"></div>
+            <div class="target"><img src="icons/48.png" alt="" /></div>
+            <svg
+              class="puzzle"
+              viewBox="0 0 24 24"
+              fill="#555863"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 13h1.5a2.5 2.5 0 1 0 0-5H19V5a2 2 0 0 0-2-2h-3V2a2.5 2.5 0 1 0-5 0v1H5a2 2 0 0 0-2 2v3h1a3 3 0 1 1 0 6H3v4a2 2 0 0 0 2 2h4v-1a3 3 0 0 1 6 0v1h2a2 2 0 0 0 2-2z"
+              />
+            </svg>
+          </div>
+          <div class="movie">
+            <div class="subtitle">Wait, you don’t even like hiking?</div>
+            <div class="controls"><span></span></div>
+          </div>
+        </div>
+        <svg class="pointer" viewBox="0 0 38 46" aria-hidden="true">
+          <path
+            d="M4 3 33 24 21 25 28 39 21 42 14 28 5 36Z"
+            stroke="white"
+            stroke-linejoin="round"
+            stroke-width="3"
+            fill="#17172d"
+          />
+        </svg>
+      </figure>
     </main>
+    <footer>
+      When you start subtitles, Mado sends this tab’s audio and dialogue for
+      transcription and translation. Your microphone stays off.
+    </footer>
     <script type="module" src="welcome.js"></script>
   </body>
 </html>

@@ -57,7 +57,7 @@ function render() {
       : run
         ? 'Only the selected tab is being captioned'
         : configured
-          ? 'Tab audio → ElevenLabs · Text → OpenRouter'
+          ? 'Uses this tab’s audio for live translation'
           : 'Try on tab without signing in · No audio captured'
   $('original').checked = prefs.original
   $('caption').firstElementChild.hidden = !prefs.original

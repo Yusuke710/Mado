@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  --mint: #97efca;
+  --mint: #2bb5a0;
   --line: #30333b;
   --dim: #acaebc;
   font:
@@ -89,7 +89,7 @@ strong {
 .scene {
   border-radius: 14px;
   height: 148px;
-  background: #0b0d13 url(wave.svg) center/100% auto no-repeat;
+  background: #0b0d13 url(manzai.webp) center/cover no-repeat;
   border: 1px solid #292c35;
   position: relative;
   overflow: hidden;
@@ -209,7 +209,7 @@ input:checked[type='checkbox']:before {
 .primary {
   width: 100%;
   background: var(--mint);
-  color: #10271f;
+  color: #08251f;
   font-weight: 650;
   min-height: 46px;
   font-size: 15px;
@@ -218,7 +218,7 @@ input:checked[type='checkbox']:before {
   border-radius: 12px;
 }
 .primary:hover {
-  background: #acffde;
+  background: #56c8b5;
 }
 #action:before {
   content: '';
