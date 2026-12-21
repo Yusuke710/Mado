@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mado · Live subtitles",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "minimum_chrome_version": "116",
   "description": "English subtitles for Japanese videos in your Chrome tab. Watch in fullscreen, with or without the original Japanese.",
   "permissions": [

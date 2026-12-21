@@ -271,3 +271,7 @@ p {
   overflow-wrap: anywhere;
   user-select: text;
 }
+
+#action:not(.login) #google {
+  display: none;
+}

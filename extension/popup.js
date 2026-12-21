@@ -26,7 +26,7 @@ function render() {
   $('logout').hidden = !configured || !!run
   $('action').classList.toggle('login', showLogin)
   $('action').disabled = signingIn
-  $('google').hidden = !showLogin
+  $('google').toggleAttribute('hidden', !showLogin)
   $('label').textContent = run
     ? 'Stop subtitles'
     : signingIn
