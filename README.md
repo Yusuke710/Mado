@@ -11,7 +11,7 @@ Keep the Japanese line for practice, or just follow the story.
 
 [![Download Chrome beta](docs/media/download.svg)](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Chrome.zip)
 
-**[Install guide](#get-started)**　 ·　 **[Watch 10 seconds ↗](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)**
+**[40-second setup video](#get-started)**　 ·　 **[Watch 10 seconds ↗](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)**
 
 [![Mado translating Evers’ hiking joke on M-1, from Japanese into English](docs/media/mado.gif)](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)
 
@@ -22,6 +22,12 @@ Keep the Japanese line for practice, or just follow the story.
 ## Get started
 
 **Private beta for desktop Chrome.** Live subtitles require an invited Google account. No API keys, model selection or local server. You can preview subtitles without signing in.
+
+[![40-second illustrated guide from downloading Mado to starting and stopping subtitles](docs/media/install.gif)](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Setup.mp4)
+
+**[Watch the setup video ↗](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Setup.mp4)** · 40 seconds
+
+<sub>Illustrated Chrome installation with Mado’s actual screens. The standalone player shows an edited M-1 excerpt from 0:26 to 0:36.</sub>
 
 1. **[Download Mado](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Chrome.zip)** and unzip it into a folder you’ll keep. Open `chrome://extensions` in Chrome, enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
 2. **Sign in with Google** on the welcome screen. Open Chrome’s puzzle-piece menu and pin **Mado**.
