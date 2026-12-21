@@ -1,51 +1,70 @@
-# Mado · Live Japanese subtitles
+<div align="center">
 
-Watch a Japanese show in Chrome when there's no English subtitle track. Mado listens to the selected tab, transcribes Japanese with ElevenLabs, and streams English through OpenRouter. Captions stay in the player when it goes fullscreen.
+<img src="extension/icons/128.png" alt="Mado" width="68">
 
-[![Mado interface preview showing bilingual captions, typography and position controls](docs/screenshots/mado-preview.jpg)](docs/screenshots/mado-preview.jpg)
+# Mado
 
-*Local interface preview with sample dialogue. The Chrome popup closes when you return to the video.*
+### Watch Japanese shows with English subtitles, even when there’s no English track.
 
-## Install the Chrome beta
+Mado listens to the video in your Chrome tab and puts the translation right on the player.<br>
+Keep the original Japanese above it, or let the English stand alone.
 
-1. Download and unzip [the repository](https://github.com/Yusuke710/realtime-audio-translate/archive/refs/heads/main.zip) or clone it. Keep the extracted folder where it is.
-2. In desktop Chrome 116 or later, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the [extension](extension) folder that contains `manifest.json`. If you received the standalone ZIP, select its unzipped folder directly.
-3. Pin the mint Mado icon. Open a video, click Mado and choose **Try on tab**. The 12-second preview uses sample dialogue and sends no audio.
-4. Choose **Set up subtitles**. In the separate settings tab, enter your [ElevenLabs](https://elevenlabs.io/app/developers/api-keys) and [OpenRouter](https://openrouter.ai/settings/keys) keys. Saving settings does not check credits or start a stream.
-5. Return to your playing video. Click **Mado → Start subtitles**. Use the video site's normal fullscreen button. Click **Stop subtitles** to finish. Closing the popup leaves captions running.
+**[Download for Chrome ↓](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Chrome.zip)**　 ·　 [Install in three steps](#install-in-three-steps)　 ·　 [Watch ↗](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)
 
-The extension works without Node, a local server or a screen-sharing picker. The suggested toggle shortcut is **Option + Shift + S** on macOS or **Alt + Shift + S** elsewhere. Check `chrome://extensions/shortcuts` if it's already taken.
+[![Mado translating Evers’ hiking joke on M-1, from Japanese into English](docs/media/mado.gif)](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Demo.mp4)
 
-## Adjust while watching
+<sub>10 seconds of Evers at the M-1 quarterfinals · [Original performance on YouTube](https://www.youtube.com/watch?v=zxuLb5cYTII&t=51s) · Mado captions retimed for this preview</sub>
 
-- **Show Japanese** adds the original line above the English. The first partial transcript appears while the initial translation is pending. Subsequent lines stay paired with their translation during continuous dialogue.
-- **Low**, **Raised** and **Top** move captions out of the way of player controls, burnt-in subtitles or on-screen text. The three **A** buttons control size.
-- The toolbar badge shows **ON** during capture. Reopen the popup to see the latest speech and English timing. One tab can be captioned at a time.
-- To change models, stop captions, open **Settings → Speech & translation models**, edit the IDs, save and start again. Settings accept compatible ElevenLabs realtime speech models and OpenRouter chat models that support streaming.
+</div>
 
-## Where it works
+## From the first line to the punchline
 
-| Player | What was verified |
+**Stay in the show.** Start subtitles from the toolbar and use the video’s own fullscreen button. Mado follows the player.
+
+**Read it your way.** Move the words above existing captions, make them larger, or switch off the Japanese line. Mado remembers your choices.
+
+**Try it before signing up.** Click **Try on tab** to see how captions fit. This 12-second sample uses no audio.
+
+## Install in three steps
+
+1. **[Download Mado for Chrome](https://github.com/Yusuke710/Mado/releases/latest/download/Mado-Chrome.zip)** and unzip it into a folder you’ll keep.
+2. **Open `chrome://extensions`** in desktop Chrome. Enable **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`.
+3. **Pin Mado** from Chrome’s puzzle-piece menu. Play a video, click the mint icon and choose **Set up subtitles**. The current beta uses your own ElevenLabs and OpenRouter keys for live translation.
+
+This is an unpacked beta for Chrome 116 or later. No terminal or local server is needed. To update, replace the files in the same folder, then click **Reload** in Chrome’s extension manager.
+
+## Watching tonight?
+
+| If you want to… | Choose |
 | --- | --- |
-| Local test player in Chrome | Japanese speech, live responses from both providers, fullscreen transitions, stopping capture and silent input |
-| YouTube | In-tab sample captions in normal and native fullscreen playback. No YouTube audio went to a provider during this check. |
-| TVer | The [original Mac controller](docs/controller.md) worked with M-1. The standalone extension still needs a live TVer test. |
-| Netflix and other players | Untested. Some titles may supply silence or disallow capture. Embedded and native video players can also handle fullscreen differently. |
+| Follow a drama without English captions | **Start subtitles** with **Show Japanese** off |
+| Catch a fast comeback or study a phrase | **Show Japanese** on |
+| Read above the show’s built-in text | **Raised** or **Top** |
+| Pause transcription and stop usage | **Stop subtitles** in the popup |
 
-Mado uses the audio Chrome provides. It does not change regional access, VPN settings or playback protections. If the player is silent, start playback, check tab audio and try again. Mado stops after about 15 seconds without initial sound or 90 seconds of silence during a live session.
+The **ON** badge means capture is active. Closing the popup keeps subtitles running.
 
-## Privacy and costs
+<details>
+<summary><strong>Which players work?</strong></summary>
 
-The extension uses the active tab only after a user action. It captures tab audio, including ads and other sounds in that tab. It does not capture video or use the microphone. ElevenLabs receives audio. OpenRouter and the chosen provider receive confirmed Japanese text and, when needed, the preceding unfinished phrase. The extension saves no audio, dialogue or translation history.
+We tested live Japanese speech and fullscreen playback in Chrome. We also checked the overlay in YouTube’s player and fullscreen mode. The original [Mac app](docs/controller.md) ran during M-1 on TVer. Live TVer and Netflix playback still need verification with the extension. Some titles block audio capture. Mado cannot unlock a title or change regional availability.
 
-Both providers can charge. Keys are kept in extension session storage by default. Reloading the extension or restarting Chrome clears temporary keys. **Keep keys after Chrome closes** opts into local Chrome storage on that profile. Use **Remove keys** to clear both. Avoid persistent keys on a shared computer.
+</details>
 
-Each session stops at four hours, 9,500 translation requests or an estimated $0.155 in OpenRouter usage. These are approximate local safeguards. Some providers omit cost information, and simultaneous requests can cross the estimate. ElevenLabs is billed separately. Check provider dashboards for actual totals.
+<details>
+<summary><strong>What happens to the audio?</strong></summary>
 
-## Develop
+Mado uses the selected tab’s sound, including ads. It doesn’t capture your microphone or send video. ElevenLabs transcribes the audio. OpenRouter and the selected model provider translate Japanese text. Mado saves no recording or subtitle history. Provider data policies and usage charges apply.
 
-- `npm ci && npm test` runs offline tests for the extension and original controller.
-- `npm run preview` serves the sample scene and popup at [127.0.0.1:18774](http://127.0.0.1:18774/). It simulates the browser APIs and disables key entry. Use an unpacked install to test capture.
-- `npm run package:extension` creates a standalone ZIP from the committed extension files. Use **Reload** at `chrome://extensions` after changes.
-- [Implementation and acceptance checks](docs/extension.md) cover audio, streaming, and where to improve timing and translation.
-- [The original Mac controller](docs/controller.md) retains picture-in-picture, adaptive model selection, local timing reports, Git tuning checkpoints, and [the M-1 screenshot](docs/screenshots/manzai.jpg).
+</details>
+
+<details>
+<summary><strong>Why can a subtitle be wrong?</strong></summary>
+
+Fast exchanges can split a sentence before its verb or punchline. Translations can also miss a pun or a speaker change. The demo uses the performance audio and Mado’s output, with display timing adjusted for readability. It is not a latency benchmark.
+
+</details>
+
+---
+
+[How it works](docs/extension.md)　 ·　 [Report a problem](https://github.com/Yusuke710/Mado/issues)　 ·　 [Release notes](https://github.com/Yusuke710/Mado/releases)

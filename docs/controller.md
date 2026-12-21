@@ -15,8 +15,8 @@ The first screenshot captured the player alone. The second shows the overlay lat
 Use desktop Chrome, Node.js 22.13 or later, and API keys for ElevenLabs and OpenRouter.
 
 ```sh
-git clone https://github.com/Yusuke710/realtime-audio-translate.git
-cd realtime-audio-translate
+git clone https://github.com/Yusuke710/Mado.git
+cd Mado
 npm ci
 cp -n .env.example .env
 ```

@@ -16,3 +16,5 @@ Live-report.tmp
 subtitles/rollback.json
 
 dist/
+
+!docs/media/mado.mp4
