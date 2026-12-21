@@ -12,7 +12,11 @@ const settings = async () => {
     token: auth?.expires > Date.now() ? auth.token : undefined,
   }
 }
-async function login() {
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'install')
+    chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') })
+})
+async function login(reopen = true) {
   await memory.set({ signingIn: true, error: '' })
   try {
     const auth = await exchange()
@@ -23,7 +27,8 @@ async function login() {
     await badge('!')
   } finally {
     await memory.remove('signingIn')
-    if (chrome.action.openPopup) await chrome.action.openPopup().catch(() => {})
+    if (reopen && chrome.action.openPopup)
+      await chrome.action.openPopup().catch(() => {})
   }
 }
 const hasAudio = async () =>
@@ -108,6 +113,10 @@ async function begin(tabId, preview) {
 }
 async function handle(m, sender) {
   const run = await read()
+  if (sender.url === chrome.runtime.getURL('welcome.html')) {
+    if (m.type === 'login' && !run) return login(false)
+    throw Error('Open Mado from the video tab to start.')
+  }
   if (sender.tab && !sender.url?.startsWith(chrome.runtime.getURL(''))) {
     if (m.type === 'leaving' && sender.tab.id === run?.tabId) await end()
     return

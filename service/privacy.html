@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mado · Privacy</title>
+  <style>
+    body {
+      max-width: 42rem;
+      margin: 5vh auto;
+      padding: 0 6vw;
+      background: #13151c;
+      color: #ced3dc;
+      font:
+        17px/1.6 system-ui,
+        sans-serif;
+    }
+    h1,
+    h2 {
+      color: white;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 2rem;
+    }
+    b,
+    a {
+      color: #97efca;
+    }
+    small {
+      color: #adb5c2;
+    }
+  </style>
+  <main>
+    <b>Mado for Chrome</b>
+    <h1>Privacy</h1>
+    <small>Manimate · Private beta · 21 December 2026</small>
+    <p>
+      Mado translates Japanese speech from the tab you choose. Installing Mado,
+      signing in and using <b>Try on tab</b> leave audio capture off.
+    </p>
+    <h2>When you start subtitles</h2>
+    <p>
+      Chrome captures audio from the selected tab, including ads and any other
+      sound playing there. Mado sends audio directly to ElevenLabs for speech
+      recognition. Mado’s service on Cloudflare forwards the current phrase and
+      a short excerpt of the previous line to OpenRouter and its translation
+      provider for English subtitles. Mado doesn’t send the video, microphone
+      input, browsing history or page URL for translation.
+    </p>
+    <p>
+      Choose <b>Stop subtitles</b> or close the tab to stop capture. Mado does
+      not save recordings or a transcript history. We use the data to provide
+      subtitles, secure access and limit usage. We do not sell it or use it for
+      advertising.
+    </p>
+    <h2>Sign-in and storage</h2>
+    <p>
+      Google verifies your identity. Mado asks for sign-in only, without email
+      or profile scopes. The service verifies the Google token, derives a
+      pseudonymous account ID and discards the token. Chrome keeps the Mado
+      session token in browser session storage for up to 12 hours. Size,
+      position and language display preferences stay on your device.
+    </p>
+    <p>
+      The service keeps invited account IDs until access is removed. It stores
+      hashed session identifiers, sign-in replay protection values, expiry times
+      and daily usage counts. Expired entries are removed by scheduled cleanup.
+      Sign out to clear your local session and request server revocation.
+      Uninstalling clears extension preferences.
+    </p>
+    <h2>Service providers</h2>
+    <p>
+      Network services receive connection information such as your IP address
+      when you connect to them. Providers apply their own processing and
+      retention policies. See
+      <a href="https://policies.google.com/privacy">Google</a>,
+      <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>,
+      <a href="https://elevenlabs.io/privacy-policy">ElevenLabs</a> and
+      <a href="https://openrouter.ai/privacy">OpenRouter</a>.
+    </p>
+    <h2>Questions or deletion requests</h2>
+    <p>
+      Contact Manimate through your beta invitation or the support contact on
+      the Chrome Web Store listing when available. Please don’t send video,
+      transcripts or login credentials.
+    </p>
+  </main>
+</html>

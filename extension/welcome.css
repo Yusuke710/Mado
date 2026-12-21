@@ -1,0 +1,75 @@
+body {
+  margin: auto;
+  width: min(100%, 580px);
+  padding: clamp(22px, 6vh, 78px) 20px 32px;
+}
+header {
+  margin-bottom: 22px;
+}
+.scene {
+  height: auto;
+  aspect-ratio: 660/296;
+}
+#caption {
+  font-size: clamp(15px, 3.5vw, 22px);
+  padding: 6px 16px;
+}
+section {
+  padding: 0 4%;
+  text-align: center;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 36px);
+  letter-spacing: -1.4px;
+  margin: 24px 0 6px;
+  line-height: 1.15;
+}
+p,
+li {
+  font-size: 16px;
+  line-height: 1.55;
+}
+#intro {
+  max-width: 400px;
+  margin: 10px auto 22px;
+}
+#hint {
+  font-size: 14px;
+  margin: 18px auto;
+  max-width: 340px;
+}
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  max-width: 350px;
+  margin: 20px auto 0;
+}
+ol {
+  width: fit-content;
+  text-align: left;
+  margin: 20px auto;
+  padding-left: 24px;
+}
+li {
+  margin: 8px 0;
+  padding-left: 4px;
+}
+li::marker {
+  color: var(--mint);
+  font-weight: 600;
+}
+b {
+  color: #f3f6ff;
+  font-weight: 550;
+}
+footer {
+  border-top: 1px solid var(--line);
+  line-height: 1.6;
+  padding: 16px 5% 0;
+  margin-top: 24px;
+}
+footer a {
+  color: var(--mint);
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Welcome to Mado</title>
+    <link rel="icon" href="icons/48.png" />
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="welcome.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/48.png" alt="" width="32" /><strong>Mado</strong
+        ><span id="status">Private beta</span>
+      </header>
+      <div class="scene" aria-label="Example subtitles">
+        <div id="caption">
+          <span lang="ja">もう少し、ここにいよう。</span>Let’s stay a little
+          longer.
+        </div>
+      </div>
+      <section>
+        <h1 id="title">Mado is installed.</h1>
+        <p id="intro">
+          Sign in to watch Japanese videos with live English subtitles. You’ll
+          need an invitation for this beta.
+        </p>
+        <p id="notice" role="status" hidden></p>
+        <button class="primary login" id="action" disabled>
+          <svg
+            id="google"
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              fill="#4285f4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+            />
+            <path
+              fill="#34a853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.15v2.84A11 11 0 0 0 12 23z"
+            />
+            <path
+              fill="#fbbc05"
+              d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.15a11 11 0 0 0 0 9.88z"
+            />
+            <path
+              fill="#ea4335"
+              d="M12 5.37c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.54 10.54 0 0 0 12 1a11 11 0 0 0-9.85 6.06L5.84 9.9C6.71 7.3 9.14 5.37 12 5.37z"
+            /></svg
+          ><span id="label">Sign in with Google</span>
+        </button>
+        <div id="next" hidden>
+          <ol>
+            <li>Open a video with Japanese audio.</li>
+            <li>
+              Click <b>Extensions</b> in Chrome’s toolbar and pin <b>Mado</b>.
+            </li>
+            <li>Click the mint icon and choose <b>Start subtitles</b>.</li>
+          </ol>
+          <a
+            class="primary"
+            href="https://www.youtube.com/watch?v=zxuLb5cYTII&amp;t=51s"
+            rel="noreferrer"
+            >Try it on a Japanese comedy clip ↗</a
+          >
+        </div>
+        <p id="hint">
+          Want a preview first? Open a video, then choose
+          <b>Extensions → Mado → Try on tab</b>.
+        </p>
+      </section>
+      <footer>
+        When you start, ElevenLabs receives this tab’s audio and OpenRouter
+        receives dialogue for translation. Your microphone stays off.
+        <a
+          href="https://mado.manimate-ai.workers.dev/privacy"
+          target="_blank"
+          rel="noreferrer"
+          >Privacy</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="welcome.js"></script>
+  </body>
+</html>

@@ -30,10 +30,12 @@ test('worker isolates settings, captures only on start, releases on stop, ignore
     runtime: {
       getURL,
       onMessage: listen('message'),
+      onInstalled: listen('installed'),
       getContexts: async () => (active ? [{}] : []),
       sendMessage: async (m) => events.push(m),
     },
     tabs: {
+      create: async ({ url }) => events.push(url),
       query: async () => [{ id: 7, url: 'https://example.com/show' }],
       sendMessage: async (tab, m) => {
         assert.equal(tab, 7)
@@ -79,6 +81,12 @@ test('worker isolates settings, captures only on start, releases on stop, ignore
       ),
     )
   const popup = (...args) => message('popup', ...args)
+  listeners.installed({ reason: 'update' })
+  assert.equal(events.length, 0)
+  listeners.installed({ reason: 'install' })
+  assert.deepEqual(events, [getURL('welcome.html')])
+  assert.match((await message('welcome', 'start')).error, /video tab/)
+  assert.equal(active, false)
   await popup('preview')
   assert.equal(events.at(-1).mode, 'preview')
   assert.equal(active, false)
@@ -116,5 +124,4 @@ test('worker isolates settings, captures only on start, releases on stop, ignore
   assert.match(revoked.url, /\/signout$/)
   assert.equal(revoked.init.headers.Authorization, 'Bearer session-only')
   assert.match((await popup('start')).error, /Sign in/)
-
 })

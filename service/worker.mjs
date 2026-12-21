@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers'
 import { digest, verify, allowed, Ledger } from './access.mjs'
+import privacy from './privacy.html'
 import prompt from './dialogue.txt'
 const json = (data, status = 200) =>
   Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -30,6 +31,15 @@ export class Access extends DurableObject {
 }
 async function handle(req, env) {
   const path = new URL(req.url).pathname
+  if (path === '/privacy' && req.method === 'GET')
+    return new Response(privacy, {
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Content-Security-Policy':
+          "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+        'Referrer-Policy': 'no-referrer',
+      },
+    })
   if (path === '/health' && req.method === 'GET')
     return json({ service: 'Mado', version: 1 })
   if (

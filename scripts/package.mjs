@@ -18,7 +18,10 @@ const id = createHash('sha256')
   .replace(/./g, (h) => String.fromCharCode(97 + parseInt(h, 16)))
 if (id !== 'ajcnjonmdcobebhjfppkknjfoeoangfj')
   throw Error('Release does not match the Google sign-in callback')
-const manifest = { ...JSON.parse(read('extension/manifest.json')), key }
+const store = process.argv.includes('--store')
+const manifest = JSON.parse(read('extension/manifest.json'))
+if (!store) manifest.key = key
+const artifact = store ? 'Mado-Store.zip' : 'Mado-Chrome.zip'
 const files = execFileSync(
   'git',
   ['ls-tree', '-r', '--name-only', 'HEAD:extension'],
@@ -42,8 +45,13 @@ try {
     writeFileSync(join(stage, file), bytes)
   }
   execFileSync('zip', ['-q', '-X', 'Mado-Chrome.zip', ...files], { cwd: stage })
-  renameSync(join(stage, 'Mado-Chrome.zip'), resolve('dist/Mado-Chrome.zip'))
-  console.log('Packaged Mado ' + manifest.version + ' for ' + id)
+  renameSync(join(stage, 'Mado-Chrome.zip'), resolve('dist', artifact))
+  console.log(
+    'Packaged Mado ' +
+      manifest.version +
+      ' for ' +
+      (store ? 'store upload' : id),
+  )
 } finally {
   rmSync(stage, { recursive: true, force: true })
 }
