@@ -10,7 +10,7 @@ const page = `<!doctype html><title>Mado · Preview</title>
 body{background:#0a0b0e;color:white;margin:0;font:15px system-ui}
 main{display:grid;grid-template-columns:1fr 366px;gap:24px;padding:24px;max-width:1320px;margin:auto}
 iframe{width:366px;height:490px;border:none;border-radius:18px}
-#player{position:relative;aspect-ratio:16/9;background:url('/scene.svg') center/cover;border-radius:16px;overflow:hidden}
+#player{position:relative;aspect-ratio:16/9;background:#0b0d13 url('/wave.svg') center/100% auto no-repeat;border-radius:16px;overflow:hidden}
 #player:fullscreen{width:100%;height:100%}
 button{background:#ffffff30;border:1px solid #ffffff50;border-radius:8px;color:white;padding:10px;margin:8px;cursor:pointer}
 </style>
@@ -32,7 +32,7 @@ document.documentElement.querySelectorAll=selector=>selector==='video'?[{readySt
 const shim = `<script>
 const local={},session={}
 window.chrome={tabs:{query:async()=>[{id:1}]},storage:{local:{get:async d=>({...d,...local})},session:{get:async()=>session},onChanged:{addListener(){}}},runtime:{sendMessage:async m=>{
-if(m.type==='preview')parent.receive({type:'open',mode:'preview',rows:['もう少し、ここにいよう。','Let’s stay a little longer.'],prefs:{size:'M',original:true,position:'low',...local}})
+if(m.type==='preview')parent.receive({type:'open',mode:'preview',rows:['下山が好きなの。','I just like the way down.'],prefs:{size:'M',original:true,position:'low',...local}})
 if(m.type==='prefs'){Object.assign(local,m.prefs);parent.receive(m)}
 if(m.type==='login')return {error:'Preview only. Open the installed extension to sign in.'}
 return {ok:true}
@@ -55,7 +55,7 @@ createServer((req, res) => {
   )
   if (!path) return res.end(page)
   if (
-    !/^(popup\.(js|css|html)|scene\.svg|settings\.mjs|icons\/48\.png|overlay\.js)$/.test(
+    !/^(popup\.(js|css|html)|wave\.svg|settings\.mjs|icons\/48\.png|overlay\.js)$/.test(
       path,
     )
   )

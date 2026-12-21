@@ -6,13 +6,35 @@ body {
 header {
   margin-bottom: 22px;
 }
-.scene {
-  height: auto;
-  aspect-ratio: 660/296;
+.exchange {
+  padding: 0 5%;
+  background: #0b0d13;
+  border: 1px solid #292c35;
+  border-radius: 14px;
 }
-#caption {
-  font-size: clamp(15px, 3.5vw, 22px);
-  padding: 6px 16px;
+.exchange div {
+  display: grid;
+  grid-template-columns: 3.8rem auto;
+  padding: 21px 0;
+  font-size: clamp(16px, 3.7vw, 23px);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+.exchange div + div {
+  border-top: 1px solid #282a31;
+}
+.exchange time {
+  grid-row: span 2;
+  font:
+    12px/2 ui-monospace,
+    monospace;
+  color: #9297a6;
+}
+.exchange span {
+  color: var(--mint);
+  font-weight: 500;
+  font-size: 0.72em;
+  margin-bottom: 5px;
 }
 section {
   padding: 0 4%;

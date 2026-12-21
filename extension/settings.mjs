@@ -13,7 +13,4 @@ export function preferences(config = {}) {
     original: original !== false,
   }
 }
-export const samples = [
-  'もう少し、ここにいよう。',
-  'Let’s stay a little longer.',
-]
+export const samples = ['下山が好きなの。', 'I just like the way down.']

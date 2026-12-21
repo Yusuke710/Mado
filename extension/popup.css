@@ -89,7 +89,8 @@ strong {
 .scene {
   border-radius: 14px;
   height: 148px;
-  background: #5b4678 url(scene.svg) center/cover;
+  background: #0b0d13 url(wave.svg) center/100% auto no-repeat;
+  border: 1px solid #292c35;
   position: relative;
   overflow: hidden;
 }
