@@ -29,7 +29,20 @@ export function session({
     inflight = 0,
     errors = 0,
     previousAt = -Infinity
-  async function request(id, current, context, cut) {
+  // Keep a short burst in order without feeding old dialogue back into a live show.
+  const waiting = []
+  let skipped = 0
+  function drain() {
+    while (!signal.aborted && inflight < 4 && waiting.length) {
+      const job = waiting.shift()
+      if (clock() - job.finalAt > 2200) {
+        skipped++
+        continue
+      }
+      request(job)
+    }
+  }
+  async function request({ id, current, context, cut, finalAt }) {
     inflight++
     const t = clock()
     try {
@@ -49,7 +62,9 @@ export function session({
       errors = 0
       if (r.first != null)
         status('live', {
-          speechMs: Math.round(t - cut),
+          speechMs: Math.round(finalAt - cut),
+          queueMs: Math.round(t - finalAt),
+          skipped,
           englishMs: Math.round(r.first),
         })
     } catch (e) {
@@ -59,23 +74,39 @@ export function session({
         fail('Translation stopped. Please try again.')
     } finally {
       inflight--
+      drain()
     }
   }
   function onText(raw, final) {
     if (signal.aborted) return
     const cut = final ? (pending.shift() ?? clock()) : null
-    const clean = caption(raw, final)
+    const previous = clock() - previousAt < 7000 ? prior : ''
+    // Keep only a confirmed, single affirmative in direct response to a question.
+    const answer =
+      final &&
+      /[？?]$/u.test(previous) &&
+      /^(はい|うん)[。.]?$/u.test(raw.trim())
+    const clean = answer ? raw.trim() : caption(raw, final)
     if (!clean) return
     // Let the previous pair stay readable during the next utterance.
     // At startup and after a pause, show partial Japanese immediately.
     if (clock() - lastEnglishAt > 4200) line([clean, ''])
     if (!final) return
     if (seq >= 9500) return fail('Translation session limit reached.')
-    // Supply recent dialogue for lexical context, even after a question.
-    const previous = clock() - previousAt < 7000 ? prior : ''
-    if (inflight < 4) request(++seq, clean, previous, cut)
-    prior = clean
+    if (waiting.length >= 2) {
+      waiting.shift()
+      skipped++
+    }
     previousAt = clock()
+    waiting.push({
+      id: ++seq,
+      current: clean,
+      context: previous,
+      cut,
+      finalAt: previousAt,
+    })
+    prior = clean
+    drain()
   }
   async function connect() {
     starting = true
